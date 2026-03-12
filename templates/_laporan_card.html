@@ -1,0 +1,47 @@
+<div class="bg-white p-4 rounded-[28px] shadow-sm border border-slate-100">
+    <div class="flex items-center gap-4">
+        <button type="button" class="jsPhotoPreview w-20 h-20 rounded-2xl overflow-hidden border border-slate-100 shrink-0" data-src="/static/uploads/{{ lap.foto_path }}">
+            <img src="/static/uploads/{{ lap.foto_path }}" class="w-full h-full object-cover">
+        </button>
+        <div class="min-w-0 flex-1">
+            <a href="/laporan/{{ lap.id }}" class="block active:opacity-90">
+                <p class="text-sm font-black text-slate-800 leading-snug">{{ lap.deskripsi or 'Tanpa deskripsi' }}</p>
+                <p class="mt-2 text-[10px] text-slate-400 font-black uppercase">{{ lap.kecamatan }} • {{ lap.kelurahan }} • {{ lap.kategori_isu }}</p>
+            </a>
+            <div class="mt-3 flex items-center justify-between">
+                <span class="text-[9px] text-slate-400 font-bold uppercase">{{ lap.waktu|time_ago }}</span>
+                <div class="flex items-center gap-2">
+                    {% if session.get('user_id') and (session.get('user_id') == lap.user_id) %}
+                    <a href="/laporan/{{ lap.id }}/edit" class="w-9 h-9 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center">
+                        <i class="fa fa-pen"></i>
+                    </a>
+                    <form method="POST" action="/laporan/{{ lap.id }}/delete">
+                        <button type="button" class="jsDeleteLaporan w-9 h-9 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center border border-red-100">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </form>
+                    {% endif %}
+                    {% set is_liked = lap.id in liked_ids if liked_ids is defined else false %}
+                    {% if session.get('user_id') %}
+                    <button type="button" class="likeBtn inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-100 bg-slate-50 text-slate-700 text-[10px] font-black active:scale-95 transition-transform {{ 'ring-2 ring-blue-200' if is_liked else '' }}" data-id="{{ lap.id }}">
+                        <i class="fa fa-thumbs-up {{ 'text-blue-600' if is_liked else 'text-slate-400' }}"></i>
+                        <span class="likeCount">{{ lap.likes_count if lap.likes_count is defined else (lap.likes|length if lap.likes is defined else 0) }}</span>
+                    </button>
+                    {% else %}
+                    <a href="/login" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-100 bg-slate-50 text-slate-700 text-[10px] font-black active:scale-95 transition-transform">
+                        <i class="fa fa-thumbs-up text-slate-400"></i>
+                        <span class="likeCount">{{ lap.likes_count if lap.likes_count is defined else (lap.likes|length if lap.likes is defined else 0) }}</span>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="mt-2 flex items-center justify-between gap-3">
+                <p class="text-[10px] text-slate-400 font-bold"><span class="likeCountText">{{ lap.likes_count if lap.likes_count is defined else (lap.likes|length if lap.likes is defined else 0) }}</span> dukung</p>
+                <a href="/laporan/{{ lap.id }}#commentsSection" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-100 bg-white text-slate-700 text-[10px] font-black active:scale-95 transition-transform">
+                    <i class="fa fa-comment text-slate-400"></i>
+                    <span>{{ lap.comments_count if lap.comments_count is defined else 0 }}</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

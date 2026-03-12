@@ -1,0 +1,30 @@
+{
+  "polres_metro_bekasi_kabupaten": {
+    "pusat": {
+      "nama": "Polres Metro Bekasi",
+      "alamat": "Jl. Ki Hajar Dewantara No.1, Simpangan, Cikarang Utara",
+      "tipe": "Polres"
+    },
+    "polsek": [
+      {"nama": "Polsek Babelan", "kecamatan": "Babelan", "alamat": "Jl. Raya Babelan No.1"},
+      {"nama": "Polsek Bojongmangu", "kecamatan": "Bojongmangu", "alamat": "Jl. Raya Bojongmangu (Sub-sektor)"},
+      {"nama": "Polsek Cabangbungin", "kecamatan": "Cabangbungin", "alamat": "Jl. Raya Cabangbungin"},
+      {"nama": "Polsek Cibarusah", "kecamatan": "Cibarusah", "alamat": "Jl. Raya Cibarusah No.1"},
+      {"nama": "Polsek Cibitung", "kecamatan": "Cibitung", "alamat": "Jl. Raya Teuku Umar No.1"},
+      {"nama": "Polsek Cikarang Barat", "kecamatan": "Cikarang Barat", "alamat": "Jl. Raya Imam Bonjol No.62"},
+      {"nama": "Polsek Cikarang Pusat", "kecamatan": "Cikarang Pusat", "alamat": "Komp. Perkantoran Pemkab Bekasi"},
+      {"nama": "Polsek Cikarang Selatan", "kecamatan": "Cikarang Selatan", "alamat": "Jl. Raya Serang - Setu"},
+      {"nama": "Polsek Cikarang Timur", "kecamatan": "Cikarang Timur", "alamat": "Jl. Raya Lemahabang No.1"},
+      {"nama": "Polsek Cikarang Utara", "kecamatan": "Cikarang Utara", "alamat": "Jl. Gatot Subroto No.1"},
+      {"nama": "Polsek Kedungwaringin", "kecamatan": "Kedungwaringin", "alamat": "Jl. Raya Rengasbandung"},
+      {"nama": "Polsek Muara Gembong", "kecamatan": "Muara Gembong", "alamat": "Jl. Raya Muara Gembong"},
+      {"nama": "Polsek Pebayuran", "kecamatan": "Pebayuran", "alamat": "Jl. Raya Pebayuran"},
+      {"nama": "Polsek Serang Baru", "kecamatan": "Serang Baru", "alamat": "Jl. Raya Serang Baru"},
+      {"nama": "Polsek Setu", "kecamatan": "Setu", "alamat": "Jl. Raya Letjen R. Suprapto"},
+      {"nama": "Polsek Sukatani", "kecamatan": "Sukatani", "alamat": "Jl. Raya Sukatani"},
+      {"nama": "Polsek Tambelang", "kecamatan": "Tambelang", "alamat": "Jl. Raya Tambelang"},
+      {"nama": "Polsek Tambun", "kecamatan": "Tambun Selatan", "alamat": "Jl. Sultan Hasanudin No.1"},
+      {"nama": "Polsek Tarumajaya", "kecamatan": "Tarumajaya", "alamat": "Jl. Raya Tarumajaya No.1"}
+    ]
+  }
+}

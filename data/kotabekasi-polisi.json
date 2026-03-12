@@ -1,0 +1,21 @@
+{
+  "polres_metro_bekasi_kota": {
+    "pusat": {
+      "nama": "Polres Metro Bekasi Kota",
+      "alamat": "Jl. Pangeran Jayakarta No.28, Harapan Mulya, Medan Satria",
+      "tipe": "Polres"
+    },
+    "polsek": [
+      {"nama": "Polsek Bekasi Kota", "kecamatan": "Bekasi Barat", "alamat": "Jl. Jenderal Sudirman No.100"},
+      {"nama": "Polsek Bekasi Selatan", "kecamatan": "Bekasi Selatan", "alamat": "Jl. Kyai Haji Noer Ali"},
+      {"nama": "Polsek Bekasi Timur", "kecamatan": "Bekasi Timur", "alamat": "Jl. Siliwangi No.1"},
+      {"nama": "Polsek Bekasi Utara", "kecamatan": "Bekasi Utara", "alamat": "Jl. Perjuangan No.1"},
+      {"nama": "Polsek Bantar Gebang", "kecamatan": "Bantar Gebang", "alamat": "Jl. Raya Narogong Km.10"},
+      {"nama": "Polsek Jatiasih", "kecamatan": "Jatiasih", "alamat": "Jl. Raya Jatiasih No.1"},
+      {"nama": "Polsek Jatisampurna", "kecamatan": "Jatisampurna", "alamat": "Jl. Raya Kranggan"},
+      {"nama": "Polsek Medan Satria", "kecamatan": "Medan Satria", "alamat": "Jl. Harapan Indah Raya"},
+      {"nama": "Polsek Pondok Gede", "kecamatan": "Pondok Gede", "alamat": "Jl. Raya Jatiwaringin No.120"},
+      {"nama": "Polsek Rawalumbu", "kecamatan": "Rawalumbu", "alamat": "Jl. Bambu Kuning (Wilayah Hukum Bekasi Timur)"}
+    ]
+  }
+}

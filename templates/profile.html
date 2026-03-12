@@ -1,0 +1,179 @@
+{% extends "layout.html" %}
+{% block title %}Laporan Saya - SWARGA{% endblock %}
+{% block content %}
+<div class="bg-slate-50 pb-24">
+    <div class="bg-white px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <a href="/" class="w-10 h-10 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center">
+                <i class="fa fa-arrow-left"></i>
+            </a>
+            <div>
+                <h1 class="text-sm font-black text-slate-800">Laporan Saya</h1>
+                <p class="text-[10px] text-slate-400 font-bold">{{ session.get('nama') or 'Warga Bekasi' }}</p>
+            </div>
+        </div>
+        <a href="/explore" class="w-10 h-10 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center">
+            <i class="fa fa-magnifying-glass"></i>
+        </a>
+    </div>
+
+    <div class="px-6 pt-6 space-y-6">
+        <div class="bg-white rounded-3xl p-6 border border-slate-100">
+            <div class="text-[11px] font-bold text-slate-500 text-center">Sejak menggunakan SWARGA, kamu sudah melapor sebanyak</div>
+            <div class="mt-3 text-center">
+                <div class="text-4xl font-black text-slate-900">{{ total_laporan }}</div>
+                <div class="text-[11px] font-black text-slate-500 uppercase tracking-widest">Laporan</div>
+            </div>
+            <a href="/history?tab=laporan" class="mt-5 block w-full text-center px-4 py-4 rounded-2xl bg-white border-2 border-blue-600 text-blue-600 font-black text-sm">
+                Lihat Cerita Laporanmu
+            </a>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 border border-slate-100">
+            <div class="text-[12px] font-black text-slate-800 mb-4">Jelajahi Laporanmu</div>
+            <div class="grid grid-cols-2 gap-3">
+                <div class="rounded-2xl border border-slate-100 p-4">
+                    <div class="text-[11px] font-black text-slate-700">Menunggu</div>
+                    <div class="mt-2 text-2xl font-black text-slate-900">{{ stats.menunggu }}</div>
+                </div>
+                <div class="rounded-2xl border border-slate-100 p-4">
+                    <div class="text-[11px] font-black text-slate-700">Koordinasi</div>
+                    <div class="mt-2 text-2xl font-black text-slate-900">{{ stats.koordinasi }}</div>
+                </div>
+                <div class="rounded-2xl border border-slate-100 p-4">
+                    <div class="text-[11px] font-black text-slate-700">Disposisi</div>
+                    <div class="mt-2 text-2xl font-black text-slate-900">{{ stats.disposisi }}</div>
+                </div>
+                <div class="rounded-2xl border border-slate-100 p-4">
+                    <div class="text-[11px] font-black text-slate-700">Proses</div>
+                    <div class="mt-2 text-2xl font-black text-slate-900">{{ stats.proses }}</div>
+                </div>
+                <div class="rounded-2xl border border-slate-100 p-4">
+                    <div class="text-[11px] font-black text-slate-700">Selesai</div>
+                    <div class="mt-2 text-2xl font-black text-slate-900">{{ stats.selesai }}</div>
+                </div>
+                <div class="rounded-2xl border border-slate-100 p-4">
+                    <div class="text-[11px] font-black text-slate-700">Ditolak</div>
+                    <div class="mt-2 text-2xl font-black text-slate-900">{{ stats.ditolak }}</div>
+                </div>
+                <div class="rounded-2xl border border-slate-100 p-4">
+                    <div class="text-[11px] font-black text-slate-700">Diulas</div>
+                    <div class="mt-2 text-2xl font-black text-slate-900">{{ stats.diulas }}</div>
+                </div>
+                <div class="rounded-2xl border border-slate-100 p-4">
+                    <div class="text-[11px] font-black text-slate-700">Belum Diulas</div>
+                    <div class="mt-2 text-2xl font-black text-slate-900">{{ stats.belum_diulas }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex gap-2">
+            <a href="#laporanAktif" class="px-4 py-2 rounded-full bg-blue-600 text-white text-[11px] font-black">Aktif</a>
+            <a href="#laporanSelesai" class="px-4 py-2 rounded-full bg-slate-100 text-slate-700 text-[11px] font-black">Selesai</a>
+            <a href="#laporanBelumDiulas" class="px-4 py-2 rounded-full bg-slate-100 text-slate-700 text-[11px] font-black">Belum Diulas</a>
+        </div>
+
+        <div id="laporanAktif" class="bg-blue-50 rounded-3xl p-5 border border-blue-100">
+            <div class="flex items-center justify-between mb-4">
+                <div class="text-sm font-black text-slate-800">Laporan Aktif</div>
+            </div>
+            {% if aktif %}
+            <div class="space-y-3">
+                {% for lap in aktif %}
+                <div class="bg-white rounded-3xl border border-slate-100 p-4">
+                    <div class="flex gap-4 items-start">
+                        <button type="button" class="jsPhotoPreview w-20 h-20 rounded-2xl overflow-hidden border border-slate-100 shrink-0" data-src="/static/uploads/{{ lap.foto_path }}">
+                            <img src="/static/uploads/{{ lap.foto_path }}" class="w-full h-full object-cover">
+                        </button>
+                        <a href="/laporan/{{ lap.id }}" class="min-w-0 flex-1 active:opacity-90">
+                            <div class="text-[11px] font-black text-slate-900">{{ lap.kategori_isu or 'Lainnya' }}</div>
+                            <div class="mt-2 text-sm font-bold text-slate-700 line-clamp-2">{{ lap.deskripsi or '' }}</div>
+                            <div class="mt-2 text-[10px] font-black text-slate-400 uppercase">{{ lap.waktu|time_ago }}</div>
+                        </a>
+                        <div class="flex flex-col gap-2 items-end">
+                            <a href="/laporan/{{ lap.id }}/edit" class="w-9 h-9 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center">
+                                <i class="fa fa-pen"></i>
+                            </a>
+                            <form method="POST" action="/laporan/{{ lap.id }}/delete">
+                                <button type="button" class="jsDeleteLaporan w-9 h-9 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center border border-red-100">
+                                    <i class="fa fa-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="bg-white rounded-3xl border border-blue-100 p-8 text-center">
+                <div class="text-sm font-black text-slate-800">Kamu belum pernah melapor</div>
+                <div class="mt-2 text-xs font-bold text-slate-500">Yuk buat laporan secara publik tentang masalah di sekitarmu.</div>
+                <a href="/lapor" class="mt-5 inline-block px-6 py-3 rounded-2xl border-2 border-blue-600 text-blue-600 font-black text-sm">Buat Laporan</a>
+            </div>
+            {% endif %}
+        </div>
+
+        <div id="laporanSelesai" class="bg-blue-50 rounded-3xl p-5 border border-blue-100">
+            <div class="flex items-center justify-between mb-4">
+                <div class="text-sm font-black text-slate-800">Laporan Selesai</div>
+            </div>
+            {% if selesai %}
+            <div class="space-y-3">
+                {% for lap in selesai %}
+                <div class="bg-white rounded-3xl border border-slate-100 p-4">
+                    <div class="flex gap-4 items-start">
+                        <button type="button" class="jsPhotoPreview w-20 h-20 rounded-2xl overflow-hidden border border-slate-100 shrink-0" data-src="/static/uploads/{{ lap.foto_path }}">
+                            <img src="/static/uploads/{{ lap.foto_path }}" class="w-full h-full object-cover">
+                        </button>
+                        <a href="/laporan/{{ lap.id }}" class="min-w-0 flex-1 active:opacity-90">
+                            <div class="text-[11px] font-black text-slate-900">{{ lap.kategori_isu or 'Lainnya' }}</div>
+                            <div class="mt-2 text-sm font-bold text-slate-700 line-clamp-2">{{ lap.deskripsi or '' }}</div>
+                            <div class="mt-2 text-[10px] font-black text-slate-400 uppercase">{{ lap.waktu|time_ago }}</div>
+                        </a>
+                        <div class="flex flex-col gap-2 items-end">
+                            <a href="/laporan/{{ lap.id }}/edit" class="w-9 h-9 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center">
+                                <i class="fa fa-pen"></i>
+                            </a>
+                            <form method="POST" action="/laporan/{{ lap.id }}/delete">
+                                <button type="button" class="jsDeleteLaporan w-9 h-9 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center border border-red-100">
+                                    <i class="fa fa-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="bg-white rounded-3xl border border-blue-100 p-8 text-center">
+                <div class="text-sm font-black text-slate-800">Kamu belum pernah melapor</div>
+                <div class="mt-2 text-xs font-bold text-slate-500">Yuk buat laporan secara publik tentang masalah di sekitarmu.</div>
+                <a href="/lapor" class="mt-5 inline-block px-6 py-3 rounded-2xl border-2 border-blue-600 text-blue-600 font-black text-sm">Buat Laporan</a>
+            </div>
+            {% endif %}
+        </div>
+
+        <div id="laporanBelumDiulas" class="bg-blue-50 rounded-3xl p-5 border border-blue-100">
+            <div class="flex items-center justify-between mb-4">
+                <div class="text-sm font-black text-slate-800">Laporan Belum Diulas</div>
+            </div>
+            <div class="bg-white rounded-3xl border border-blue-100 p-8 text-center">
+                <div class="text-sm font-black text-slate-800">Kamu bisa beri ulasan atas penyelesaian laporanmu</div>
+                <div class="mt-2 text-xs font-bold text-slate-500">Halaman ini masih kosong karena kamu belum buat laporan apa pun.</div>
+                <a href="/lapor" class="mt-5 inline-block px-6 py-3 rounded-2xl border-2 border-blue-600 text-blue-600 font-black text-sm">Buat Laporan</a>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-100 p-2">
+            <a href="/history" class="w-full block text-left p-4 flex justify-between items-center border-b border-gray-50">
+                <span class="text-sm font-bold text-gray-700">Riwayat Kontribusi</span>
+                <i class="fa fa-chevron-right text-gray-300"></i>
+            </a>
+            <a href="/logout" class="w-full block text-left p-4 flex justify-between items-center border-b border-gray-50 text-red-500">
+                <span class="text-sm font-bold">Logout</span>
+                <i class="fa fa-power-off"></i>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

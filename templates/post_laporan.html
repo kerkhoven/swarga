@@ -1,0 +1,492 @@
+{% extends "layout.html" %}
+{% block title %}Buat Laporan - SWARGA{% endblock %}
+{% block content %}
+<div class="bg-slate-50 pb-24">
+    <div class="bg-blue-600 p-6 text-white rounded-b-[40px] mb-6 flex items-center justify-between">
+        <div>
+            <h1 class="text-xl font-black">Atur Lokasi Laporan</h1>
+        </div>
+        <a href="/" class="text-white opacity-80"><i class="fa fa-arrow-left"></i></a>
+    </div>
+
+    <div class="px-6">
+        <form id="formLapor" class="space-y-6">
+            <!-- 1. Foto Preview Section -->
+            <div class="relative bg-white rounded-[32px] shadow-xl overflow-hidden border border-slate-100">
+                <input type="file" id="fotoInput" accept="image/*" capture="camera" class="hidden" required>
+                <div id="previewWrapper" class="relative h-64 bg-slate-100 flex items-center justify-center cursor-pointer" onclick="document.getElementById('fotoInput').click()">
+                    <div id="uploadPlaceholder" class="text-center">
+                        <i class="fa fa-camera text-4xl text-slate-300 mb-2"></i>
+                        <p class="text-sm font-bold text-slate-400">Klik untuk Foto / Upload</p>
+                    </div>
+                    <img id="imgPreview" class="hidden w-full h-full object-cover">
+                    <button type="button" id="btnGantiFoto" class="hidden absolute bottom-4 right-4 bg-white px-4 py-2 rounded-full shadow-lg text-blue-600 text-xs font-black flex items-center gap-2">
+                        <i class="fa fa-pen text-[10px]"></i> Ganti Foto
+                    </button>
+                </div>
+                <div class="p-4 bg-white">
+                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Lokasi Foto</p>
+                    <p id="photoAddress" class="text-xs font-bold text-slate-600 leading-relaxed">Belum ada foto</p>
+                    <p class="text-[9px] text-slate-400 mt-1 italic">(Terdeteksi otomatis berdasarkan lokasi yang tersimpan saat pengambilan foto)</p>
+                </div>
+            </div>
+
+            <!-- 2. Lokasi Laporan Section -->
+            <div class="bg-white rounded-[32px] shadow-xl p-6 border border-slate-100 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-black text-slate-800 text-sm uppercase">Lokasi Laporan</h3>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[10px] font-bold text-slate-400">Sama dengan lokasi foto</span>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="syncLocation" class="sr-only peer" checked>
+                            <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="reportLocationBox" class="p-4 bg-blue-50 rounded-2xl border border-blue-100 flex items-center justify-between gap-4">
+                    <div class="flex-1 min-w-0">
+                        <p id="reportAddress" class="text-xs font-bold text-blue-700 leading-relaxed">Gunakan GPS untuk mendeteksi lokasi</p>
+                        <p id="reportKecKel" class="mt-1 text-[10px] font-black text-blue-700/70 uppercase">Kecamatan: - • Kelurahan: -</p>
+                    </div>
+                    <button type="button" onclick="toggleMap()" class="w-10 h-10 rounded-xl bg-white text-blue-600 flex items-center justify-center shadow-sm">
+                        <i class="fa fa-pen"></i>
+                    </button>
+                </div>
+
+                <div id="mapWrapper" class="hidden space-y-3">
+                    <div id="miniMap" class="w-full h-48 rounded-2xl border border-slate-100 shadow-inner"></div>
+                    <div class="flex space-x-2">
+                        <input type="text" id="latInput" name="lat" placeholder="Latitude" class="w-1/2 p-3 bg-gray-50 rounded-xl text-[10px] font-bold" readonly>
+                        <input type="text" id="lngInput" name="lng" placeholder="Longitude" class="w-1/2 p-3 bg-gray-50 rounded-xl text-[10px] font-bold" readonly>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Detail Alamat & Kategori Section -->
+            <div class="bg-white rounded-[32px] shadow-xl p-6 border border-slate-100 space-y-4">
+                <div>
+                    <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Detail Alamat Laporan</label>
+                    <p class="text-[9px] text-slate-400 mb-2">(Nama gedung, patokan, keadaan sekitar, dll.)</p>
+                    <textarea id="deskripsi" placeholder="Contoh: Trotoar di depan Balai Kota" class="w-full p-4 bg-slate-50 border border-slate-100 rounded-2xl text-sm font-bold focus:outline-none focus:ring-2 ring-blue-100" rows="3" maxlength="100" required></textarea>
+                    <div class="flex justify-between mt-1">
+                        <p class="text-[9px] text-slate-400 font-bold uppercase">Maksimal 100 Karakter</p>
+                        <p id="charCount" class="text-[9px] text-slate-400 font-bold">0/100</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-4">
+                    <div>
+                        <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Kategori Isu</label>
+                        <select id="kategoriIsu" name="kategori_isu" class="w-full mt-1 p-4 rounded-2xl bg-slate-50 border border-slate-100 text-sm font-bold" required>
+                            <option value="">Pilih Kategori...</option>
+                            <optgroup label="Transportasi">
+                                <option>Jalan rusak</option>
+                                <option>Trotoar rusak</option>
+                                <option>Marka jalan rusak</option>
+                                <option>Rambu hilang</option>
+                                <option>Lampu jalan mati</option>
+                            </optgroup>
+                            <optgroup label="Lingkungan">
+                                <option>Sampah menumpuk</option>
+                                <option>Drainase mampet</option>
+                                <option>Banjir lokal</option>
+                                <option>Taman rusak</option>
+                                <option>Pohon tumbang</option>
+                                <option>Pencemaran</option>
+                            </optgroup>
+                            <optgroup label="Lainnya">
+                                <option value="__custom__">Lainnya (tulis sendiri)</option>
+                            </optgroup>
+                        </select>
+                        <div id="kategoriCustomWrap" class="hidden mt-3">
+                            <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Kategori Lainnya</label>
+                            <input id="kategoriCustom" type="text" class="w-full mt-1 p-4 rounded-2xl bg-slate-50 border border-slate-100 text-sm font-bold" maxlength="60" placeholder="Contoh: Premanisme" list="kategoriCustomList">
+                            <datalist id="kategoriCustomList">
+                                <option value="Premanisme"></option>
+                                <option value="Pungli"></option>
+                                <option value="Oknum Aparat"></option>
+                            </datalist>
+                        </div>
+                    </div>
+                        <input type="hidden" id="kecamatan" name="kecamatan">
+                        <input type="hidden" id="kelurahan" name="kelurahan">
+                        <input type="hidden" id="visibility" name="visibility" value="public">
+                </div>
+            </div>
+
+            <button type="submit" id="btnKirim" class="w-full bg-blue-600 text-white font-black py-5 rounded-[24px] shadow-2xl shadow-blue-200 active:scale-95 transition-all text-sm uppercase tracking-widest">
+                Tinjau Laporan
+            </button>
+        </form>
+    </div>
+</div>
+
+<div id="previewSheet" class="fixed inset-0 hidden z-[1500]">
+    <div class="absolute inset-0 bg-black/40"></div>
+    <div class="absolute inset-x-0 top-0 bottom-0 bg-slate-50 overflow-y-auto">
+        <div class="bg-white px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+            <a href="#" id="btnClosePreview" class="w-10 h-10 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center">
+                <i class="fa fa-arrow-left"></i>
+            </a>
+            <div class="text-right">
+                <div class="text-sm font-black text-slate-800">Tinjau Laporan</div>
+            </div>
+        </div>
+        <div class="px-6 py-6 space-y-4">
+            <div class="bg-white rounded-3xl border border-slate-100 p-4">
+                <div class="flex items-start justify-between gap-4">
+                    <div class="min-w-0">
+                        <div class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Jenis Laporan</div>
+                        <div id="pvJenis" class="mt-1 text-base font-black text-slate-800">Publik</div>
+                    </div>
+                    <button type="button" id="btnEditJenis" class="text-blue-600 text-sm font-black">Ganti</button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-100 p-4">
+                <div class="flex items-start justify-between gap-4">
+                    <div class="min-w-0">
+                        <div class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Bukti Laporan</div>
+                    </div>
+                    <button type="button" class="text-blue-600 text-sm font-black pvEdit" data-target="previewWrapper">Ganti</button>
+                </div>
+                <div class="mt-3 rounded-2xl overflow-hidden border border-slate-100 bg-slate-100">
+                    <img id="pvFoto" class="w-full h-56 object-cover">
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-100 p-4">
+                <div class="flex items-start justify-between gap-4">
+                    <div class="min-w-0">
+                        <div class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Lokasi Laporan</div>
+                        <div id="pvLokasi" class="mt-2 text-sm font-bold text-slate-700 leading-relaxed"></div>
+                        <div id="pvKecKel" class="mt-2 text-[11px] font-bold text-slate-500"></div>
+                        <div class="mt-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">Detail Alamat Laporan</div>
+                        <div id="pvDetailAlamat" class="mt-1 text-sm font-bold text-slate-700"></div>
+                    </div>
+                    <button type="button" class="text-blue-600 text-sm font-black pvEdit" data-target="reportLocationBox">Ganti</button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-100 p-4">
+                <div class="flex items-start justify-between gap-4">
+                    <div class="min-w-0">
+                        <div class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Kategori Laporan</div>
+                        <div id="pvKategori" class="mt-1 text-base font-black text-slate-800"></div>
+                    </div>
+                    <button type="button" class="text-blue-600 text-sm font-black pvEdit" data-target="kategoriIsu">Ganti</button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-100 p-4">
+                <div class="flex items-start justify-between gap-4">
+                    <div class="min-w-0">
+                        <div class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Deskripsi</div>
+                        <div id="pvDeskripsi" class="mt-2 text-sm font-bold text-slate-700 break-words"></div>
+                    </div>
+                    <button type="button" class="text-blue-600 text-sm font-black pvEdit" data-target="deskripsi">Ganti</button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-100 p-4">
+                <div class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Pernyataan</div>
+                <div class="mt-2 text-sm font-bold text-slate-700 leading-relaxed">Laporan yang saya buat benar dan dapat dipertanggungjawabkan.</div>
+                <label class="mt-4 flex items-center gap-3">
+                    <input id="chkAgree" type="checkbox" class="w-5 h-5 rounded border-slate-300">
+                    <span class="text-sm font-bold text-slate-700">Ya, saya setuju</span>
+                </label>
+            </div>
+
+            <button type="button" id="btnKirimFinal" disabled class="w-full bg-slate-200 text-slate-400 font-black py-5 rounded-[24px] shadow-2xl active:scale-95 transition-all text-sm uppercase tracking-widest">
+                Kirim
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/exif-js"></script>
+<script>
+    let mapVisible = false;
+    const deskripsi = document.getElementById('deskripsi');
+    const charCount = document.getElementById('charCount');
+
+    deskripsi.addEventListener('input', () => {
+        charCount.textContent = `${deskripsi.value.length}/100`;
+    });
+
+    function toggleMap() {
+        mapVisible = !mapVisible;
+        document.getElementById('mapWrapper').classList.toggle('hidden', !mapVisible);
+        if (mapVisible && window._map) {
+            setTimeout(() => window._map.invalidateSize(), 100);
+        }
+    }
+
+    async function reverseGeocode(lat, lng, targetId) {
+        try {
+            const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`);
+            const j = await r.json();
+            const addr = j.display_name || 'Alamat tidak ditemukan';
+            document.getElementById(targetId).textContent = addr;
+            
+            if (targetId === 'reportAddress') {
+                const a = j.address || {};
+                const kec = a.city_district || a.district || a.county || '';
+                const kel = a.suburb || a.village || a.hamlet || a.neighbourhood || '';
+                document.getElementById('kecamatan').value = kec;
+                document.getElementById('kelurahan').value = kel;
+                const box = document.getElementById('reportKecKel');
+                if (box) {
+                    box.textContent = `Kecamatan: ${kec || '-'} • Kelurahan: ${kel || '-'}`;
+                }
+            }
+        } catch (e) {
+            document.getElementById(targetId).textContent = 'Gagal memuat alamat';
+        }
+    }
+
+    function ambilLokasi() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition((pos) => {
+                const lat = pos.coords.latitude;
+                const lng = pos.coords.longitude;
+                updateReportLocation(lat, lng);
+            }, () => {
+                if (window.swargaAlert) window.swargaAlert("GPS Error. Pastikan izin lokasi aktif.", { title: "Gagal" });
+            }, { enableHighAccuracy: true });
+        }
+    }
+
+    function updateReportLocation(lat, lng) {
+        document.getElementById('latInput').value = lat.toFixed(6);
+        document.getElementById('lngInput').value = lng.toFixed(6);
+        if (window._map && window._marker) {
+            window._map.setView([lat, lng], 16);
+            window._marker.setLatLng([lat, lng]);
+        }
+        reverseGeocode(lat, lng, 'reportAddress');
+    }
+
+    document.getElementById('fotoInput').onchange = function() {
+        const file = this.files[0];
+        if (!file) return;
+
+        // Preview
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('imgPreview').src = e.target.result;
+            document.getElementById('imgPreview').classList.remove('hidden');
+            document.getElementById('uploadPlaceholder').classList.add('hidden');
+            document.getElementById('btnGantiFoto').classList.remove('hidden');
+        }
+        reader.readAsDataURL(file);
+
+        // EXIF
+        EXIF.getData(file, function() {
+            const lat = EXIF.getTag(this, "GPSLatitude");
+            const lng = EXIF.getTag(this, "GPSLongitude");
+            const latRef = EXIF.getTag(this, "GPSLatitudeRef") || "N";
+            const lngRef = EXIF.getTag(this, "GPSLongitudeRef") || "E";
+
+            if (lat && lng) {
+                const latFinal = (lat[0] + lat[1] / 60 + lat[2] / 3600) * (latRef === "S" ? -1 : 1);
+                const lngFinal = (lng[0] + lng[1] / 60 + lng[2] / 3600) * (lngRef === "W" ? -1 : 1);
+                
+                reverseGeocode(latFinal, lngFinal, 'photoAddress');
+                if (document.getElementById('syncLocation').checked) {
+                    updateReportLocation(latFinal, lngFinal);
+                }
+            } else {
+                document.getElementById('photoAddress').textContent = 'Tidak ada metadata GPS di foto';
+                ambilLokasi(); // Fallback ke GPS HP
+            }
+        });
+    }
+
+    document.getElementById('syncLocation').onchange = function() {
+        if (this.checked) {
+            // Re-sync with photo if available, or current GPS
+            document.getElementById('fotoInput').dispatchEvent(new Event('change'));
+        }
+    };
+
+    function initMiniMap() {
+        const lat = -6.2383, lng = 106.9756;
+        window._map = L.map('miniMap').setView([lat, lng], 14);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(window._map);
+        window._marker = L.marker([lat, lng], { draggable: true }).addTo(window._map);
+        window._marker.on('dragend', function(e) {
+            const p = e.target.getLatLng();
+            updateReportLocation(p.lat, p.lng);
+            document.getElementById('syncLocation').checked = false;
+        });
+    }
+
+    async function sendLaporan() {
+        const btn = document.getElementById('btnKirimFinal');
+        const foto = document.getElementById('fotoInput').files[0];
+        if (!foto) { if (window.swargaAlert) window.swargaAlert("Fotonya belum dipilih.", { title: "Gagal" }); return; }
+        const lat = document.getElementById('latInput').value;
+        const lng = document.getElementById('lngInput').value;
+        if (!lat || !lng) { if (window.swargaAlert) window.swargaAlert("Lokasi belum terbaca. Coba aktifkan GPS atau atur titik di peta.", { title: "Gagal" }); return; }
+        const desc = (document.getElementById('deskripsi').value || '').trim();
+        if (!desc) { if (window.swargaAlert) window.swargaAlert("Deskripsi tidak boleh kosong.", { title: "Gagal" }); return; }
+        const katFinal = getKategoriFinal();
+        if (!katFinal) { if (window.swargaAlert) window.swargaAlert("Kategori isu wajib diisi.", { title: "Gagal" }); return; }
+
+        btn.disabled = true;
+        btn.classList.remove('bg-blue-600','text-white');
+        btn.classList.add('bg-slate-200','text-slate-400');
+        btn.innerHTML = "<i class='fa fa-spinner fa-spin'></i> Mengirim...";
+
+        const formData = new FormData();
+        formData.append('foto', foto);
+        formData.append('lat', lat);
+        formData.append('lng', lng);
+        formData.append('deskripsi', desc);
+        formData.append('kecamatan', document.getElementById('kecamatan').value);
+        formData.append('kelurahan', document.getElementById('kelurahan').value);
+        formData.append('kategori_isu', katFinal);
+        formData.append('visibility', document.getElementById('visibility').value);
+
+        try {
+            const response = await fetch('/submit_laporan', { method: 'POST', body: formData });
+            const result = await response.json();
+            if (response.status === 401) {
+                window.location.href = '/login';
+                return;
+            }
+            if (result.status === 'success') {
+                if (window.swargaAlert) await window.swargaAlert(result.message, { title: "Berhasil" });
+                window.location.href = '/history?tab=laporan';
+            } else {
+                if (window.swargaAlert) await window.swargaAlert(result.message || 'Gagal mengirim', { title: "Gagal" });
+            }
+        } catch {
+            if (window.swargaAlert) await window.swargaAlert("Terjadi kesalahan jaringan", { title: "Gagal" });
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = "Kirim";
+        }
+    }
+
+    function openPreview() {
+        const foto = document.getElementById('fotoInput').files[0];
+        if (!foto) { if (window.swargaAlert) window.swargaAlert("Fotonya belum dipilih.", { title: "Gagal" }); return; }
+        const lat = document.getElementById('latInput').value;
+        const lng = document.getElementById('lngInput').value;
+        if (!lat || !lng) { if (window.swargaAlert) window.swargaAlert("Lokasi belum terbaca. Coba aktifkan GPS atau atur titik di peta.", { title: "Gagal" }); return; }
+        const desc = (document.getElementById('deskripsi').value || '').trim();
+        if (!desc) { if (window.swargaAlert) window.swargaAlert("Deskripsi tidak boleh kosong.", { title: "Gagal" }); return; }
+        const kat = getKategoriFinal();
+        if (!kat) { if (window.swargaAlert) window.swargaAlert("Kategori isu wajib diisi.", { title: "Gagal" }); return; }
+
+        const img = document.getElementById('imgPreview');
+        const pvFoto = document.getElementById('pvFoto');
+        pvFoto.src = img && img.src ? img.src : '';
+
+        const addr = document.getElementById('reportAddress').textContent || '';
+        document.getElementById('pvLokasi').textContent = addr;
+        document.getElementById('pvKecKel').textContent = document.getElementById('reportKecKel').textContent || '';
+        document.getElementById('pvDetailAlamat').textContent = desc || '-';
+        document.getElementById('pvKategori').textContent = kat || '-';
+        document.getElementById('pvDeskripsi').textContent = desc;
+
+        const chk = document.getElementById('chkAgree');
+        chk.checked = false;
+        const sendBtn = document.getElementById('btnKirimFinal');
+        sendBtn.disabled = true;
+        sendBtn.classList.remove('bg-blue-600','text-white');
+        sendBtn.classList.add('bg-slate-200','text-slate-400');
+
+        document.getElementById('previewSheet').classList.remove('hidden');
+    }
+
+    function closePreview() {
+        document.getElementById('previewSheet').classList.add('hidden');
+    }
+
+    document.getElementById('btnClosePreview').addEventListener('click', function (e) {
+        e.preventDefault();
+        closePreview();
+    });
+
+    document.getElementById('btnEditJenis').addEventListener('click', async function () {
+        if (window.swargaAlert) await window.swargaAlert("Fitur jenis laporan (Publik/Privat) sudah disiapkan, tapi masih dinonaktifkan dulu.", { title: "Info" });
+    });
+
+    document.querySelectorAll('.pvEdit').forEach(function (el) {
+        el.addEventListener('click', function () {
+            closePreview();
+            const id = el.getAttribute('data-target');
+            if (!id) return;
+            const t = document.getElementById(id);
+            if (t) {
+                t.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                if (t.focus) {
+                    try { t.focus({ preventScroll: true }); } catch {}
+                }
+            }
+        });
+    });
+
+    document.getElementById('chkAgree').addEventListener('change', function () {
+        const sendBtn = document.getElementById('btnKirimFinal');
+        const ok = !!this.checked;
+        sendBtn.disabled = !ok;
+        if (ok) {
+            sendBtn.classList.remove('bg-slate-200','text-slate-400');
+            sendBtn.classList.add('bg-blue-600','text-white');
+        } else {
+            sendBtn.classList.remove('bg-blue-600','text-white');
+            sendBtn.classList.add('bg-slate-200','text-slate-400');
+        }
+    });
+
+    document.getElementById('btnKirimFinal').addEventListener('click', function () {
+        sendLaporan();
+    });
+
+    document.getElementById('formLapor').addEventListener('submit', function (e) {
+        e.preventDefault();
+        openPreview();
+    });
+
+    function toggleKategoriCustom() {
+        var sel = document.getElementById('kategoriIsu');
+        var wrap = document.getElementById('kategoriCustomWrap');
+        if (!sel || !wrap) return;
+        var isCustom = sel.value === '__custom__';
+        wrap.classList.toggle('hidden', !isCustom);
+        var input = document.getElementById('kategoriCustom');
+        if (isCustom && input) {
+            setTimeout(function () { try { input.focus(); } catch (e) {} }, 50);
+        }
+    }
+
+    function getKategoriFinal() {
+        var sel = document.getElementById('kategoriIsu');
+        if (!sel) return '';
+        if (sel.value !== '__custom__') return sel.value;
+        var input = document.getElementById('kategoriCustom');
+        return input ? (input.value || '').trim() : '';
+    }
+
+    document.getElementById('kategoriIsu').addEventListener('change', function () {
+        toggleKategoriCustom();
+    });
+    toggleKategoriCustom();
+
+    (function loadLeafletAndInit(){
+        const css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+        document.head.appendChild(css);
+        const js = document.createElement('script');
+        js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+        js.onload = initMiniMap;
+        document.body.appendChild(js);
+    })();
+</script>
+{% endblock %}

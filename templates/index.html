@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWARGA - Suara Warga Bekasi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 pb-24">
+
+    <div class="bg-blue-600 p-6 rounded-b-[40px] shadow-xl text-white">
+        <h1 class="text-2xl font-black tracking-tight">SWARGA</h1>
+        <p class="text-blue-100 text-xs">Bekasi Melapor, Bekasi Berbenah.</p>
+        
+        <form action="/" method="GET" class="mt-6 relative">
+    <i class="fa fa-search absolute left-4 top-3.5 text-gray-400"></i>
+    <input type="text" 
+           name="q" 
+           value="{{ request.args.get('q', '') }}"
+           placeholder="Cari Sekolah, Puskesmas, Polsek..." 
+           class="w-full p-3 pl-12 rounded-2xl text-gray-800 focus:outline-none shadow-inner border-none focus:ring-2 focus:ring-blue-300">
+</form>
+    </div>
+
+    <div class="p-5 -mt-8">
+        <div class="bg-white p-4 rounded-3xl shadow-lg border border-blue-50 flex items-center justify-between">
+            <div>
+                <h3 class="font-bold text-gray-800">Ada Masalah Lapangan?</h3>
+                <p class="text-xs text-gray-500">Foto, Tag Lokasi, Kirim!</p>
+            </div>
+            <button onclick="ambilLokasi()" class="bg-blue-600 w-14 h-14 rounded-2xl text-white shadow-blue-200 shadow-lg flex items-center justify-center">
+                <i class="fa fa-camera text-xl"></i>
+            </button>
+			<div id="modalLapor" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-6 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-md rounded-[40px] overflow-hidden shadow-2xl">
+        <div class="bg-blue-600 p-6 text-white flex justify-between items-center">
+            <h3 class="font-bold">📸 LAPOR CEKREK!</h3>
+            <button onclick="tutupModal()" class="text-white"><i class="fa fa-times"></i></button>
+        </div>
+        
+        <form id="formLapor" class="p-6 space-y-4">
+            <div class="border-2 border-dashed border-gray-200 rounded-3xl p-4 text-center bg-gray-50">
+                <input type="file" id="fotoInput" accept="image/*" capture="camera" class="hidden" required>
+                <div id="previewContainer" onclick="document.getElementById('fotoInput').click()" class="cursor-pointer">
+                    <i class="fa fa-cloud-upload text-3xl text-blue-400 mb-2"></i>
+                    <p class="text-xs text-gray-400">Klik untuk Foto / Upload</p>
+                </div>
+                <img id="imgPreview" class="hidden w-full h-40 object-cover rounded-2xl shadow-md">
+            </div>
+
+            <div class="flex space-x-2">
+                <input type="text" id="latInput" name="lat" placeholder="Latitude" class="w-1/2 p-3 bg-gray-100 rounded-xl text-[10px]" readonly>
+                <input type="text" id="lngInput" name="lng" placeholder="Longitude" class="w-1/2 p-3 bg-gray-100 rounded-xl text-[10px]" readonly>
+            </div>
+
+            <textarea id="deskripsi" placeholder="Jelasin dikit masalahnya..." class="w-full p-4 bg-gray-50 border border-gray-100 rounded-2xl text-sm focus:outline-none focus:border-blue-500" rows="3"></textarea>
+
+            <button type="submit" id="btnKirim" class="w-full bg-blue-600 text-white font-black py-4 rounded-2xl shadow-lg active:scale-95 transition-all">
+                KIRIM SEKARANG
+            </button>
+        </form>
+    </div>
+</div>
+        </div>
+    </div>
+
+    <div class="px-5">
+        <h2 class="font-bold text-lg mb-4 text-gray-800 flex items-center">
+            <i class="fa fa-star text-yellow-400 mr-2"></i> Rating Instansi
+        </h2>
+        
+        <div class="space-y-4">
+            {% for i in instansi %}
+            <a href="/instansi/{{ i.id }}" class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex items-center space-x-4 active:scale-95 transition-transform">
+                <div class="bg-blue-50 w-12 h-12 rounded-xl flex items-center justify-center text-blue-600">
+                    <i class="fa {% if i.kategori == 'Puskesmas' %}fa-heart-pulse{% elif i.kategori == 'Sekolah' or i.kategori == 'SMAN' or i.kategori == 'SMPN' or i.kategori == 'SDN' %}fa-graduation-cap{% else %}fa-building{% endif %}"></i>
+                </div>
+                <div class="flex-1">
+                    <h4 class="font-bold text-sm text-gray-800">{{ i.nama }}</h4>
+                    <p class="text-[10px] text-gray-400 uppercase tracking-wider">{{ i.kategori }} | {{ i.kecamatan }}</p>
+                </div>
+                <div class="text-right">
+                    <span class="text-xs font-black text-blue-600">RATE</span>
+                    <i class="fa fa-chevron-right text-gray-300 ml-1 text-[10px]"></i>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+
+<script>
+    const modal = document.getElementById('modalLapor');
+    
+    // SATU FUNGSI AJA: Buka modal + Tarik GPS
+    function ambilLokasi() {
+        modal.classList.remove('hidden');
+        // Kasih status loading di input biar user tahu GPS lagi nyari
+        document.getElementById('latInput').value = "Mencari lokasi...";
+        document.getElementById('lngInput').value = "Mencari lokasi...";
+
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition((pos) => {
+                document.getElementById('latInput').value = pos.coords.latitude;
+                document.getElementById('lngInput').value = pos.coords.longitude;
+            }, (err) => {
+                alert("GPS Error: Pastiin GPS lu nyala dan kasih izin browser bro!");
+                tutupModal();
+            });
+        } else {
+            alert("HP lu jadul bro, gak dukung GPS.");
+        }
+    }
+
+    function tutupModal() { 
+        modal.classList.add('hidden'); 
+    }
+
+    // Preview Foto biar user yakin fotonya bener
+    document.getElementById('fotoInput').onchange = function(evt) {
+        const [file] = this.files;
+        if (file) {
+            document.getElementById('imgPreview').src = URL.createObjectURL(file);
+            document.getElementById('imgPreview').classList.remove('hidden');
+            document.getElementById('previewContainer').classList.add('hidden');
+        }
+    }
+
+    // Kirim data ke Flask pake AJAX
+    document.getElementById('formLapor').onsubmit = async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('btnKirim');
+        const foto = document.getElementById('fotoInput').files[0];
+
+        if(!foto) {
+            alert("Fotonya mana bro? Cekrek dulu lah!");
+            return;
+        }
+
+        btn.innerHTML = "<i class='fa fa-spinner fa-spin'></i> LAGI NGIRIM...";
+        btn.disabled = true;
+
+        const formData = new FormData();
+        formData.append('foto', foto);
+        formData.append('lat', document.getElementById('latInput').value);
+        formData.append('lng', document.getElementById('lngInput').value);
+        formData.append('deskripsi', document.getElementById('deskripsi').value);
+
+        try {
+            const response = await fetch('/submit_laporan', { method: 'POST', body: formData });
+            const result = await response.json();
+            if (result.status === 'success') {
+                alert(result.message);
+                location.reload();
+            }
+        } catch (error) {
+            alert("Gagal kirim bro, cek koneksi atau server lu!");
+            btn.innerHTML = "KIRIM SEKARANG";
+            btn.disabled = false;
+        }
+    };
+</script>
+<div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 px-6 py-3 flex justify-between items-center z-40 shadow-[0_-5px_20px_rgba(0,0,0,0.05)]">
+    <a href="/" class="flex flex-col items-center text-blue-600">
+        <i class="fa fa-home text-xl"></i>
+        <span class="text-[10px] font-bold mt-1">Home</span>
+    </a>
+    <a href="#" class="flex flex-col items-center text-gray-400">
+        <i class="fa fa-magnifying-glass text-xl"></i>
+        <span class="text-[10px] font-medium mt-1">Explore</span>
+    </a>
+    <button onclick="ambilLokasi()" class="bg-blue-600 w-12 h-12 rounded-2xl shadow-lg shadow-blue-200 flex items-center justify-center text-white -mt-10 border-4 border-slate-50">
+        <i class="fa fa-plus text-xl"></i>
+    </button>
+    <a href="/ranking" class="flex flex-col items-center text-gray-400">
+        <i class="fa fa-trophy text-xl"></i>
+        <span class="text-[10px] font-medium mt-1">Ranking</span>
+    </a>
+    <a href="/profile" class="flex flex-col items-center text-gray-400">
+        <i class="fa fa-user text-xl"></i>
+        <span class="text-[10px] font-medium mt-1">Profile</span>
+    </a>
+</div>
+</body>
+</html>

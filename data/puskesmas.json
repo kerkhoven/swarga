@@ -1,0 +1,474 @@
+{
+  "provinsi": "Jawa Barat",
+  "data_puskesmas": {
+    "kota_bekasi": [
+      {
+        "nama": "Puskesmas Pondok Gede",
+        "kecamatan": "Pondok Gede",
+        "alamat": "Jl. Jatiwaringin Raya No.1, Jatiwaringin"
+      },
+      {
+        "nama": "Puskesmas Jatibening",
+        "kecamatan": "Pondok Gede",
+        "alamat": "Jl. Pangrango Raya No.1, Jatibening Baru"
+      },
+      {
+        "nama": "Puskesmas Jatiwaringin",
+        "kecamatan": "Pondok Gede",
+        "alamat": "Jl. Jatiwaringin No.144, Jaticempaka"
+      },
+      {
+        "nama": "Puskesmas Jatimakmur",
+        "kecamatan": "Pondok Gede",
+        "alamat": "Jl. Wisma Ratu Raya No.1, Jatimakmur"
+      },
+      {
+        "nama": "Puskesmas Jatiasih",
+        "kecamatan": "Jatiasih",
+        "alamat": "Jl. Jatiasih No.1, Jatiasih"
+      },
+      {
+        "nama": "Puskesmas Jati Luhur",
+        "kecamatan": "Jatiasih",
+        "alamat": "Jl. Wibawa Mukti II, Jatiluhur"
+      },
+      {
+        "nama": "Puskesmas Jati Kramat",
+        "kecamatan": "Jatiasih",
+        "alamat": "Jl. Jati Kramat No.1"
+      },
+      {
+        "nama": "Puskesmas Jatisari",
+        "kecamatan": "Jatiasih",
+        "alamat": "Jl. Raya Jatisari No.45"
+      },
+      {
+        "nama": "Puskesmas Pondok Melati",
+        "kecamatan": "Pondok Melati",
+        "alamat": "Jl. Raya Pondok Gede No.10"
+      },
+      {
+        "nama": "Puskesmas Jati Rahayu",
+        "kecamatan": "Pondok Melati",
+        "alamat": "Jl. Raya Hankam, Jatirahayu"
+      },
+      {
+        "nama": "Puskesmas Jatiwarna",
+        "kecamatan": "Pondok Melati",
+        "alamat": "Jl. Pasar Kecapi, Jatiwarna"
+      },
+      {
+        "nama": "Puskesmas Jatisampurna",
+        "kecamatan": "Jatisampurna",
+        "alamat": "Jl. Raya Kranggan No.1"
+      },
+      {
+        "nama": "Puskesmas Jatirangga",
+        "kecamatan": "Jatisampurna",
+        "alamat": "Jl. Raya Jatirangga"
+      },
+      {
+        "nama": "Puskesmas Jatiraden",
+        "kecamatan": "Jatisampurna",
+        "alamat": "Jl. Raya Hankam No.11"
+      },
+      {
+        "nama": "Puskesmas Bekasi Barat",
+        "kecamatan": "Bekasi Barat",
+        "alamat": "Jl. Ki Sahmad No.1, Kranji"
+      },
+      {
+        "nama": "Puskesmas Bintara",
+        "kecamatan": "Bekasi Barat",
+        "alamat": "Jl. Bintara Jaya No.1"
+      },
+      {
+        "nama": "Puskesmas Bintara Jaya",
+        "kecamatan": "Bekasi Barat",
+        "alamat": "Perumahan Duta Kranji"
+      },
+      {
+        "nama": "Puskesmas Kranji",
+        "kecamatan": "Bekasi Barat",
+        "alamat": "Jl. Pemuda No.77, Kranji"
+      },
+      {
+        "nama": "Puskesmas Kota Baru",
+        "kecamatan": "Bekasi Barat",
+        "alamat": "Jl. Melati Raya, Kota Baru"
+      },
+      {
+        "nama": "Puskesmas Bekasi Selatan",
+        "kecamatan": "Bekasi Selatan",
+        "alamat": "Jl. Kemandoran No.1, Pekayon Jaya"
+      },
+      {
+        "nama": "Puskesmas Jakasetia",
+        "kecamatan": "Bekasi Selatan",
+        "alamat": "Jl. Jaka Setia Raya"
+      },
+      {
+        "nama": "Puskesmas Pekayon Jaya",
+        "kecamatan": "Bekasi Selatan",
+        "alamat": "Jl. Ketapang No.1, Pekayon Jaya"
+      },
+      {
+        "nama": "Puskesmas Jakamulya",
+        "kecamatan": "Bekasi Selatan",
+        "alamat": "Jl. Cikunir Raya No.10"
+      },
+      {
+        "nama": "Puskesmas Bekasi Timur",
+        "kecamatan": "Bekasi Timur",
+        "alamat": "Jl. Mayor Oking No.1, Margahayu"
+      },
+      {
+        "nama": "Puskesmas Bekasi Jaya",
+        "kecamatan": "Bekasi Timur",
+        "alamat": "Jl. Prof. Moh. Yamin No.2"
+      },
+      {
+        "nama": "Puskesmas Aren Jaya",
+        "kecamatan": "Bekasi Timur",
+        "alamat": "Jl. Nusantara Raya No.1"
+      },
+      {
+        "nama": "Puskesmas Karang Kitri",
+        "kecamatan": "Bekasi Timur",
+        "alamat": "Jl. KH. Agus Salim No.1"
+      },
+      {
+        "nama": "Puskesmas Duren Jaya",
+        "kecamatan": "Bekasi Timur",
+        "alamat": "Jl. KH. Agus Salim No.180"
+      },
+      {
+        "nama": "Puskesmas Rawalumbu",
+        "kecamatan": "Rawalumbu",
+        "alamat": "Jl. Trisatya No.1, Bojong Rawalumbu"
+      },
+      {
+        "nama": "Puskesmas Pengasinan",
+        "kecamatan": "Rawalumbu",
+        "alamat": "Jl. Pengasinan Raya No.1"
+      },
+      {
+        "nama": "Puskesmas Bojong Menteng",
+        "kecamatan": "Rawalumbu",
+        "alamat": "Jl. Raya Narogong Km.10"
+      },
+      {
+        "nama": "Puskesmas Bantargebang",
+        "kecamatan": "Bantargebang",
+        "alamat": "Jl. Raya Siliwangi Km.10"
+      },
+      {
+        "nama": "Puskesmas Cikiwul",
+        "kecamatan": "Bantargebang",
+        "alamat": "Jl. Raya Narogong No.20"
+      },
+      {
+        "nama": "Puskesmas Ciketing Udik",
+        "kecamatan": "Bantargebang",
+        "alamat": "Jl. Pangkalan II, Ciketing Udik"
+      },
+      {
+        "nama": "Puskesmas Sumur Batu",
+        "kecamatan": "Bantargebang",
+        "alamat": "Jl. Pangkalan V, Sumur Batu"
+      },
+      {
+        "nama": "Puskesmas Mustika Jaya",
+        "kecamatan": "Mustika Jaya",
+        "alamat": "Jl. Raya Mustika Jaya No.1"
+      },
+      {
+        "nama": "Puskesmas Mustika Sari",
+        "kecamatan": "Mustika Jaya",
+        "alamat": "Jl. Mustika Sari No.22"
+      },
+      {
+        "nama": "Puskesmas Pedurenan",
+        "kecamatan": "Mustika Jaya",
+        "alamat": "Jl. Bantar Gebang-Setu, Pedurenan"
+      },
+      {
+        "nama": "Puskesmas Cimuning",
+        "kecamatan": "Mustika Jaya",
+        "alamat": "Jl. Raya Cimuning"
+      },
+      {
+        "nama": "Puskesmas Medan Satria",
+        "kecamatan": "Medan Satria",
+        "alamat": "Jl. Harapan Indah Raya No.1"
+      },
+      {
+        "nama": "Puskesmas Pejuang",
+        "kecamatan": "Medan Satria",
+        "alamat": "Jl. Pejuang Raya No.1"
+      },
+      {
+        "nama": "Puskesmas Kali Baru",
+        "kecamatan": "Medan Satria",
+        "alamat": "Jl. Kali Baru Barat"
+      },
+      {
+        "nama": "Puskesmas Harapan Mulya",
+        "kecamatan": "Medan Satria",
+        "alamat": "Jl. Sultan Agung No.1"
+      },
+      {
+        "nama": "Puskesmas Bekasi Utara",
+        "kecamatan": "Bekasi Utara",
+        "alamat": "Jl. Raya Perjuangan No.1"
+      },
+      {
+        "nama": "Puskesmas Perwira",
+        "kecamatan": "Bekasi Utara",
+        "alamat": "Jl. Perwira Raya No.2"
+      },
+      {
+        "nama": "Puskesmas Kaliabang Tengah",
+        "kecamatan": "Bekasi Utara",
+        "alamat": "Jl. Kaliabang Tengah No.1"
+      },
+      {
+        "nama": "Puskesmas Teluk Pucung",
+        "kecamatan": "Bekasi Utara",
+        "alamat": "Jl. Perjuangan No.55"
+      },
+      {
+        "nama": "Puskesmas Harapan Baru",
+        "kecamatan": "Bekasi Utara",
+        "alamat": "Jl. Harapan Baru Timur"
+      },
+      {
+        "nama": "Puskesmas Marga Mulya",
+        "kecamatan": "Bekasi Utara",
+        "alamat": "Jl. Marga Mulya No.10"
+      },
+      {
+        "nama": "Puskesmas Pejuang Jaya",
+        "kecamatan": "Medan Satria",
+        "alamat": "Perumahan Pejuang Jaya"
+      },
+      {
+        "nama": "Puskesmas Jakasampurna",
+        "kecamatan": "Bekasi Barat",
+        "alamat": "Jl. KH. Noer Ali No.1"
+      }
+    ],
+    "kabupaten_bekasi": [
+      {
+        "nama": "Puskesmas Babelan I",
+        "kecamatan": "Babelan",
+        "alamat": "Jl. Raya Babelan No.1"
+      },
+      {
+        "nama": "Puskesmas Babelan II",
+        "kecamatan": "Babelan",
+        "alamat": "Jl. KH. Noer Ali, Kebalen"
+      },
+      {
+        "nama": "Puskesmas Bojongmangu",
+        "kecamatan": "Bojongmangu",
+        "alamat": "Jl. Raya Bojongmangu"
+      },
+      {
+        "nama": "Puskesmas Cabangbungin",
+        "kecamatan": "Cabangbungin",
+        "alamat": "Jl. Raya Cabangbungin"
+      },
+      {
+        "nama": "Puskesmas Cibarusah",
+        "kecamatan": "Cibarusah",
+        "alamat": "Jl. Raya Cibarusah No.1"
+      },
+      {
+        "nama": "Puskesmas Cibitung",
+        "kecamatan": "Cibitung",
+        "alamat": "Jl. Raya Teuku Umar No.1"
+      },
+      {
+        "nama": "Puskesmas Wanasari",
+        "kecamatan": "Cibitung",
+        "alamat": "Jl. Wanasari Raya No.5"
+      },
+      {
+        "nama": "Puskesmas Cikarang",
+        "kecamatan": "Cikarang Utara",
+        "alamat": "Jl. Raya Pilar Sukatani"
+      },
+      {
+        "nama": "Puskesmas Karang Bahagia",
+        "kecamatan": "Karangbahagia",
+        "alamat": "Jl. Raya Karang Bahagia"
+      },
+      {
+        "nama": "Puskesmas Cikarang Barat",
+        "kecamatan": "Cikarang Barat",
+        "alamat": "Jl. Imam Bonjol No.1"
+      },
+      {
+        "nama": "Puskesmas Telaga Murni",
+        "kecamatan": "Cikarang Barat",
+        "alamat": "Perum Telaga Murni"
+      },
+      {
+        "nama": "Puskesmas Cikarang Pusat",
+        "kecamatan": "Cikarang Pusat",
+        "alamat": "Kawasan Deltamas"
+      },
+      {
+        "nama": "Puskesmas Sukamahi",
+        "kecamatan": "Cikarang Pusat",
+        "alamat": "Desa Sukamahi"
+      },
+      {
+        "nama": "Puskesmas Cikarang Selatan",
+        "kecamatan": "Cikarang Selatan",
+        "alamat": "Jl. Raya Serang-Cibarusah"
+      },
+      {
+        "nama": "Puskesmas Sukadami",
+        "kecamatan": "Cikarang Selatan",
+        "alamat": "Jl. Sukadami Raya"
+      },
+      {
+        "nama": "Puskesmas Cikarang Timur",
+        "kecamatan": "Cikarang Timur",
+        "alamat": "Jl. Raya Lemahabang"
+      },
+      {
+        "nama": "Puskesmas Lemahabang",
+        "kecamatan": "Cikarang Timur",
+        "alamat": "Jl. Simpangan No.1"
+      },
+      {
+        "nama": "Puskesmas Cikarang Utara",
+        "kecamatan": "Cikarang Utara",
+        "alamat": "Jl. Gatot Subroto No.1"
+      },
+      {
+        "nama": "Puskesmas Kedungwaringin",
+        "kecamatan": "Kedungwaringin",
+        "alamat": "Jl. Raya Rengasbandung"
+      },
+      {
+        "nama": "Puskesmas Karang Sambung",
+        "kecamatan": "Kedungwaringin",
+        "alamat": "Jl. Raya Karang Sambung"
+      },
+      {
+        "nama": "Puskesmas Muaragembong",
+        "kecamatan": "Muaragembong",
+        "alamat": "Jl. Raya Pantai Mekar"
+      },
+      {
+        "nama": "Puskesmas Pebayuran",
+        "kecamatan": "Pebayuran",
+        "alamat": "Jl. Raya Pebayuran No.1"
+      },
+      {
+        "nama": "Puskesmas Karangharja",
+        "kecamatan": "Pebayuran",
+        "alamat": "Desa Karangharja"
+      },
+      {
+        "nama": "Puskesmas Serang Baru",
+        "kecamatan": "Serang Baru",
+        "alamat": "Jl. Raya Serang No.1"
+      },
+      {
+        "nama": "Puskesmas Setu I",
+        "kecamatan": "Setu",
+        "alamat": "Jl. Raya Setu No.1"
+      },
+      {
+        "nama": "Puskesmas Setu II",
+        "kecamatan": "Setu",
+        "alamat": "Jl. Setu-Cileungsi"
+      },
+      {
+        "nama": "Puskesmas Sukawangi",
+        "kecamatan": "Sukawangi",
+        "alamat": "Jl. Raya Sukawangi"
+      },
+      {
+        "nama": "Puskesmas Sukakarya",
+        "kecamatan": "Sukakarya",
+        "alamat": "Jl. Raya Sukakarya"
+      },
+      {
+        "nama": "Puskesmas Sukatani",
+        "kecamatan": "Sukatani",
+        "alamat": "Jl. Raya Sukatani No.1"
+      },
+      {
+        "nama": "Puskesmas Tambelang",
+        "kecamatan": "Tambelang",
+        "alamat": "Jl. Raya Tambelang"
+      },
+      {
+        "nama": "Puskesmas Tambun",
+        "kecamatan": "Tambun Selatan",
+        "alamat": "Jl. Sultan Hasanudin No.45"
+      },
+      {
+        "nama": "Puskesmas Mangunjaya",
+        "kecamatan": "Tambun Selatan",
+        "alamat": "Jl. Mekar Sari No.1"
+      },
+      {
+        "nama": "Puskesmas Mekarsari",
+        "kecamatan": "Tambun Selatan",
+        "alamat": "Perumahan Mekarsari"
+      },
+      {
+        "nama": "Puskesmas Sumberjaya",
+        "kecamatan": "Tambun Selatan",
+        "alamat": "Jl. Sumberjaya Raya"
+      },
+      {
+        "nama": "Puskesmas Tambun Utara",
+        "kecamatan": "Tambun Utara",
+        "alamat": "Jl. Raya Tambun Utara"
+      },
+      {
+        "nama": "Puskesmas Karang Satria",
+        "kecamatan": "Tambun Utara",
+        "alamat": "Jl. Karang Satria"
+      },
+      {
+        "nama": "Puskesmas Tarumajaya",
+        "kecamatan": "Tarumajaya",
+        "alamat": "Jl. Raya Tarumajaya"
+      },
+      {
+        "nama": "Puskesmas Samudra Jaya",
+        "kecamatan": "Tarumajaya",
+        "alamat": "Jl. Pulo Timaha"
+      },
+      {
+        "nama": "Puskesmas Sukatenang",
+        "kecamatan": "Sukawangi",
+        "alamat": "Desa Sukatenang"
+      },
+      {
+        "nama": "Puskesmas Sriamur",
+        "kecamatan": "Tambun Utara",
+        "alamat": "Jl. Raya Sriamur"
+      },
+      {
+        "nama": "Puskesmas Waluya",
+        "kecamatan": "Cikarang Utara",
+        "alamat": "Jl. Waluya Raya"
+      },
+      {
+        "nama": "Puskesmas Danau Indah",
+        "kecamatan": "Cikarang Barat",
+        "alamat": "Jl. Danau Indah"
+      }
+    ]
+  }
+}

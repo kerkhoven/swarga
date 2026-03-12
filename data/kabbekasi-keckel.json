@@ -1,0 +1,27 @@
+{
+  "kabupaten_bekasi": [
+    {"kecamatan": "Babelan", "desa_kelurahan": ["Babelan Kota", "Bahagia", "Kebalen", "Muarabakti", "Kedungpengawas", "Kedungjaya", "Pantai Hurip", "Muara Bakti"]},
+    {"kecamatan": "Bojongmangu", "desa_kelurahan": ["Bojongmangu", "Karangindah", "Karangmulya", "Medalkrisna", "Sukabungah", "Sukamukti"]},
+    {"kecamatan": "Cabangbungin", "desa_kelurahan": ["Jayabakti", "Jayamulya", "Lenggahjaya", "Lenggahsari", "Setiajaya", "Setialaksana", "Sindangjaya", "Sindangsari"]},
+    {"kecamatan": "Cibarusah", "desa_kelurahan": ["Cibarusahjaya", "Cibarusahkota", "Ridogalih", "Ridomanah", "Sindangmulya", "Sirnajati", "Wibawamulya"]},
+    {"kecamatan": "Cibitung", "desa_kelurahan": ["Cibuntu", "Kertamukti", "Muktiwari", "Sarimukti", "Wanajaya", "Wanasari"]},
+    {"kecamatan": "Cikarang Barat", "desa_kelurahan": ["Cikedokan", "Danauindah", "Gandamekar", "Gandasari", "Jatiwangi", "Kalijaya", "Mekarwangi", "Sukadanau", "Telaga Asih", "Telagamurni", "Telajung"]},
+    {"kecamatan": "Cikarang Pusat", "desa_kelurahan": ["Cicau", "Hegarmukti", "Pasirranji", "Pasirtanjung", "Sukamahi", "Sukatami"]},
+    {"kecamatan": "Cikarang Selatan", "desa_kelurahan": ["Ciantra", "Cibatu", "Pasirsari", "Sukadami", "Sukaresmi", "Sukatrias", "Serang"]},
+    {"kecamatan": "Cikarang Timur", "desa_kelurahan": ["Cipayung", "Hegarmanah", "Jatireja", "Labansari", "Sertajaya", "Tanjungsari", "Karangsari"]},
+    {"kecamatan": "Cikarang Utara", "desa_kelurahan": ["Cikarang Kota", "Harjamekar", "Karangasih", "Karangbaru", "Karangraharja", "Mekarmukti", "Pasirgombong", "Simpangan", "Tanjungmekar", "Waluya", "Wangunharja"]},
+    {"kecamatan": "Karangbahagia", "desa_kelurahan": ["Karanganyar", "Karangbahagia", "Karangmukti", "Karangrahayu", "Karangsatu", "Karangsetia", "Sukatani", "Sukaharja"]},
+    {"kecamatan": "Kedungwaringin", "desa_kelurahan": ["Bojongsari", "Karangmekar", "Karangsambung", "Kedungwaringin", "Mekarjaya", "Pebayuran", "Waringinjaya"]},
+    {"kecamatan": "Muara Gembong", "desa_kelurahan": ["Jayabakti", "Pantai Bahagia", "Pantai Bakti", "Pantai Harapanjaya", "Pantai Mekar", "Pantai Sederhana"]},
+    {"kecamatan": "Pebayuran", "desa_kelurahan": ["Bantarsari", "Karangharja", "Karanghaur", "Karangjaya", "Karangpatri", "Karangreja", "Karangsegar", "Kertajaya", "Sumbereja", "Sumbersari"]},
+    {"kecamatan": "Serang Baru", "desa_kelurahan": ["Cilangkara", "Jay sampurna", "Jayamulya", "Nagacipta", "Nagasari", "Sirnajaya", "Sukaharja", "Sukasari"]},
+    {"kecamatan": "Setu", "desa_kelurahan": ["Burangkeng", "Cibening", "Cijengkol", "Cikarageman", "Lubangbuaya", "Muktijaya", "Ragamanunggal", "Tamansari"]},
+    {"kecamatan": "Sukakarya", "desa_kelurahan": ["Sukaindah", "Sukajadi", "Sukakarya", "Sukalaksana", "Sukamakmur", "Sukamurni", "Sukaratu"]},
+    {"kecamatan": "Sukatani", "desa_kelurahan": ["Banjarsari", "Sajen", "Sukahurip", "Sukamulya", "Sukatani", "Sukawardana"]},
+    {"kecamatan": "Sukawangi", "desa_kelurahan": ["Sukabudi", "Sukadaya", "Sukamekar", "Sukanegara", "Sukaringin", "Sukatenang", "Sukawangi"]},
+    {"kecamatan": "Tambelang", "desa_kelurahan": ["Sukabakti", "Sukamaju", "Sukamantri", "Sukarapi", "Sukaraja", "Sukawijaya", "Tambelang"]},
+    {"kecamatan": "Tambun Selatan", "desa_kelurahan": ["Jatimulya", "Lambangjaya", "Lambangsari", "Mangunjaya", "Mekarsari", "Setiadarma", "Tambun", "Tridayasakti"]},
+    {"kecamatan": "Tambun Utara", "desa_kelurahan": ["Jejalenjaya", "Karangsatria", "Satria Jaya", "Satria Mekar", "Sriamur", "Srimahi", "Srimukti", "Srijaya"]},
+    {"kecamatan": "Tarumajaya", "desa_kelurahan": ["Pahlawan Setia", "Pantai Makmur", "Samudra Jaya", "Segara Jaya", "Segaramakmur", "Setia Asih", "Setia Mulya"]}
+  ]
+}

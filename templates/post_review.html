@@ -1,0 +1,136 @@
+{% extends "layout.html" %}
+{% block title %}Beri Review Instansi - SWARGA{% endblock %}
+{% block content %}
+<div class="bg-slate-50 pb-24">
+    <div class="bg-blue-600 p-6 text-white rounded-b-[40px] mb-6">
+        <h1 class="text-xl font-black">Beri Review Instansi</h1>
+        <p class="text-xs text-blue-100 font-bold">Pilih instansi, kasih nilai, tulis komentar</p>
+    </div>
+
+    <div class="px-6">
+        <form action="/submit_review" method="POST" class="bg-white p-6 rounded-[32px] shadow-xl border border-slate-100 space-y-4">
+            <div class="space-y-2">
+                <label class="text-[10px] font-black text-slate-400 uppercase">Kategori Instansi</label>
+                <select id="katSelect" class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-100 text-sm font-bold">
+                    {% for k in kategori %}
+                    <option value="{{ k.slug }}" {% if selected_kat==k.slug %}selected{% endif %}>{{ k.nama }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="space-y-2">
+                <label class="text-[10px] font-black text-slate-400 uppercase">Instansi</label>
+                <select id="instansiSelect" name="instansi_id" class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-100 text-sm font-bold" required>
+                    {% if instansi %}
+                        {% for i in instansi %}
+                        <option value="{{ i.id }}" data-kat="{{ i.kategori|lower }}" data-addr="{{ i.alamat if i.alamat else '' }}">{{ i.nama }} • {{ i.kategori }} • {{ i.kecamatan }}</option>
+                        {% endfor %}
+                    {% else %}
+                        <option value="" selected disabled>Belum ada instansi di kategori ini</option>
+                    {% endif %}
+                </select>
+                <div class="text-[10px] text-slate-400 font-bold">Tidak ada? <a href="/instansi/new?kat={{ selected_kat }}" class="text-blue-600">Tambah instansi baru</a></div>
+                <div id="addrBox" class="mt-2 text-[10px] text-slate-500 font-bold"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div class="bg-gray-50 p-3 rounded-2xl border border-gray-100">
+                    <span class="text-xs font-bold text-gray-600 uppercase">Pelayanan</span>
+                    <div id="rate-pelayanan" class="flex items-center gap-1 mt-2 text-amber-400 text-xl">
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                    </div>
+                    <input type="hidden" name="pelayanan" id="input-pelayanan" value="5">
+                    <div id="label-pelayanan" class="mt-2 text-[10px] font-bold text-amber-600"></div>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-2xl border border-gray-100">
+                    <span class="text-xs font-bold text-gray-600 uppercase">Fasilitas</span>
+                    <div id="rate-fasilitas" class="flex items-center gap-1 mt-2 text-amber-400 text-xl">
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                    </div>
+                    <input type="hidden" name="fasilitas" id="input-fasilitas" value="5">
+                    <div id="label-fasilitas" class="mt-2 text-[10px] font-bold text-amber-600"></div>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-2xl border border-gray-100">
+                    <span class="text-xs font-bold text-gray-600 uppercase">Kebersihan</span>
+                    <div id="rate-kebersihan" class="flex items-center gap-1 mt-2 text-amber-400 text-xl">
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                    </div>
+                    <input type="hidden" name="kebersihan" id="input-kebersihan" value="5">
+                    <div id="label-kebersihan" class="mt-2 text-[10px] font-bold text-amber-600"></div>
+                </div>
+            </div>
+
+            <textarea name="komentar" placeholder="Tulis komentar kamu..." class="w-full p-4 bg-gray-50 border border-gray-100 rounded-2xl text-sm" rows="3" required></textarea>
+
+            <button type="submit" class="w-full bg-blue-600 text-white font-black py-4 rounded-2xl shadow-lg">
+                KIRIM REVIEW
+            </button>
+        </form>
+    </div>
+</div>
+<script>
+    const katSel = document.getElementById('katSelect');
+    const instSel = document.getElementById('instansiSelect');
+    katSel.addEventListener('change', () => {
+        const v = katSel.value;
+        if (!v) return;
+        window.location.href = '/review?kat=' + encodeURIComponent(v);
+    });
+    function showAddr() {
+        const sel = instSel.options[instSel.selectedIndex];
+        const addr = sel ? sel.getAttribute('data-addr') : '';
+        const box = document.getElementById('addrBox');
+        box.textContent = addr ? ('Alamat: ' + addr) : '';
+    }
+    instSel.addEventListener('change', showAddr);
+    showAddr();
+    function setupStars(id, inputId, labelId) {
+        const cont = document.getElementById(id);
+        const input = document.getElementById(inputId);
+        const label = document.getElementById(labelId);
+        const stars = Array.from(cont.querySelectorAll('i'));
+        let current = parseInt(input.value || '0');
+        const labels = {1:'Buruk sekali',2:'Buruk',3:'Cukup',4:'Bagus',5:'Memuaskan'};
+        const colorClasses = ['text-red-500','text-orange-500','text-amber-500','text-green-500','text-emerald-600'];
+        const labelColorClasses = ['text-red-600','text-orange-600','text-amber-600','text-green-600','text-emerald-600'];
+        function applyColor(n) {
+            colorClasses.forEach(cls => cont.classList.remove(cls));
+            labelColorClasses.forEach(cls => label.classList.remove(cls));
+            if (n >= 1 && n <= 5) {
+                cont.classList.add(colorClasses[n-1]);
+                label.classList.add(labelColorClasses[n-1]);
+            }
+        }
+        function render(n) {
+            stars.forEach((s, i) => {
+                if (i < n) { s.classList.remove('opacity-30'); s.classList.add('opacity-100'); }
+                else { s.classList.add('opacity-30'); s.classList.remove('opacity-100'); }
+            });
+            label.textContent = labels[n] || '';
+            applyColor(n);
+        }
+        render(current);
+        stars.forEach((s, idx) => {
+            s.title = labels[idx+1];
+            s.addEventListener('mouseenter', () => render(idx+1));
+            s.addEventListener('mouseleave', () => render(current));
+            s.addEventListener('click', () => { current = idx+1; input.value = String(current); render(current); s.classList.add('scale-125'); setTimeout(()=>s.classList.remove('scale-125'), 150); });
+        });
+    }
+    setupStars('rate-pelayanan','input-pelayanan','label-pelayanan');
+    setupStars('rate-fasilitas','input-fasilitas','label-fasilitas');
+    setupStars('rate-kebersihan','input-kebersihan','label-kebersihan');
+</script>
+{% endblock %}

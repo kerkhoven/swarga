@@ -1,0 +1,29 @@
+[
+  {
+    "nama": "Polsek Tambun Selatan",
+    "kategori": "Hukum",
+    "wilayah": "Kab Bekasi",
+    "kecamatan": "Tambun Selatan",
+    "kelurahan": "Setia Mekar",
+    "lat": -6.257,
+    "lng": 107.075
+  },
+  {
+    "nama": "Puskesmas Duren Jaya",
+    "kategori": "Kesehatan",
+    "wilayah": "Kota Bekasi",
+    "kecamatan": "Bekasi Timur",
+    "kelurahan": "Duren Jaya",
+    "lat": -6.238,
+    "lng": 107.004
+  },
+  {
+    "nama": "RSUD Kota Bekasi",
+    "kategori": "Kesehatan",
+    "wilayah": "Kota Bekasi",
+    "kecamatan": "Bekasi Timur",
+    "kelurahan": "Duren Jaya",
+    "lat": -6.235,
+    "lng": 107.009
+  }
+]

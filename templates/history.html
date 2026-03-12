@@ -1,0 +1,119 @@
+{% extends "layout.html" %}
+{% block title %}Riwayat Kontribusi - SWARGA{% endblock %}
+{% block content %}
+<div class="bg-slate-50 pb-24">
+    <div class="bg-blue-600 p-6 text-white rounded-b-[40px] mb-6 flex items-center justify-between">
+        <div>
+            <h1 class="text-xl font-black">Riwayat Kontribusi</h1>
+            <p class="text-xs text-blue-100 font-bold">Review & Laporan milik kamu</p>
+        </div>
+        <a href="/profile" class="bg-white/20 px-3 py-2 rounded-xl text-white"><i class="fa fa-user-gear"></i></a>
+    </div>
+
+    <div class="px-6 space-y-8">
+        <div class="bg-white p-4 rounded-3xl shadow-sm border border-slate-100">
+            <form method="GET" action="/history" class="grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
+                <input type="hidden" name="tab" value="{{ tab }}">
+                <div>
+                    <label class="text-[10px] font-black text-slate-400 uppercase">Kata Kunci</label>
+                    <input type="text" name="q" value="{{ q }}" class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-100 text-sm font-bold">
+                </div>
+                <div>
+                    <label class="text-[10px] font-black text-slate-400 uppercase">Dari Tanggal</label>
+                    <input type="date" name="from" value="{{ date_from }}" class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-100 text-sm font-bold">
+                </div>
+                <div>
+                    <label class="text-[10px] font-black text-slate-400 uppercase">Sampai Tanggal</label>
+                    <input type="date" name="to" value="{{ date_to }}" class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-100 text-sm font-bold">
+                </div>
+                <div>
+                    <button class="w-full bg-blue-600 text-white p-3 rounded-2xl font-black">Filter</button>
+                </div>
+            </form>
+            <div class="flex space-x-2 mt-3">
+                <a href="/history?tab=reviews&q={{ q }}&from={{ date_from }}&to={{ date_to }}" class="px-3 py-2 rounded-xl text-xs font-black {{ 'bg-blue-600 text-white' if tab=='reviews' else 'bg-slate-100 text-slate-600' }}">Review</a>
+                <a href="/history?tab=laporan&q={{ q }}&from={{ date_from }}&to={{ date_to }}" class="px-3 py-2 rounded-xl text-xs font-black {{ 'bg-blue-600 text-white' if tab!='reviews' else 'bg-slate-100 text-slate-600' }}">Laporan</a>
+                <span class="ml-auto text-[10px] text-slate-400 font-black">Total: {{ total }} • Hal: {{ page }}/{{ total_pages }}</span>
+            </div>
+        </div>
+
+        {% if tab == 'reviews' %}
+        <div>
+            <h3 class="font-black text-slate-800 mb-4 uppercase tracking-tighter flex items-center">
+                <span class="w-2 h-6 bg-blue-600 rounded-full mr-3"></span>Review Saya
+            </h3>
+            <div class="space-y-4">
+                {% for rev in reviews %}
+                <div class="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <h4 class="text-sm font-black text-slate-700">{{ rev.instansi_nama }}</h4>
+                        <span class="text-[9px] text-slate-400 font-bold uppercase">{{ rev.waktu }}</span>
+                    </div>
+                    <div class="flex flex-wrap gap-2 text-[10px] mb-2">
+                        <span class="bg-blue-50 text-blue-700 px-2 py-1 rounded-lg font-black">P: {{ rev.skor_pelayanan }}</span>
+                        <span class="bg-emerald-50 text-emerald-700 px-2 py-1 rounded-lg font-black">F: {{ rev.skor_fasilitas }}</span>
+                        <span class="bg-violet-50 text-violet-700 px-2 py-1 rounded-lg font-black">I: {{ rev.skor_informasi or rev.skor_pelayanan }}</span>
+                        <span class="bg-amber-50 text-amber-700 px-2 py-1 rounded-lg font-black">K: {{ rev.skor_kebersihan }}</span>
+                    </div>
+                    <p class="text-sm text-slate-700">"{{ rev.komentar }}"</p>
+                </div>
+                {% else %}
+                <p class="text-xs text-slate-400 italic">Belum ada review.</p>
+                {% endfor %}
+            </div>
+            <div class="flex justify-between items-center mt-4">
+                {% if page > 1 %}
+                <a class="px-4 py-2 rounded-xl bg-slate-100 text-slate-600 font-black text-xs" href="/history?tab=reviews&q={{ q }}&from={{ date_from }}&to={{ date_to }}&page={{ page-1 }}">Prev</a>
+                {% else %}<span></span>{% endif %}
+                {% if page < total_pages %}
+                <a class="px-4 py-2 rounded-xl bg-blue-600 text-white font-black text-xs" href="/history?tab=reviews&q={{ q }}&from={{ date_from }}&to={{ date_to }}&page={{ page+1 }}">Next</a>
+                {% else %}<span></span>{% endif %}
+            </div>
+        </div>
+        {% else %}
+        <div>
+            <h3 class="font-black text-slate-800 mb-4 uppercase tracking-tighter flex items-center">
+                <span class="w-2 h-6 bg-blue-600 rounded-full mr-3"></span>Laporan Saya
+            </h3>
+            <div class="space-y-4">
+                {% for lap in laporan %}
+                <div class="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm flex items-center gap-4">
+                    <button type="button" class="jsPhotoPreview w-20 h-20 rounded-2xl overflow-hidden border border-slate-100 shrink-0" data-src="/static/uploads/{{ lap.foto_path }}">
+                        <img src="/static/uploads/{{ lap.foto_path }}" class="w-full h-full object-cover">
+                    </button>
+                    <a href="/laporan/{{ lap.id }}" class="flex-1 min-w-0 active:opacity-90">
+                        <p class="text-sm font-bold text-slate-700">{{ lap.deskripsi or 'Tanpa deskripsi' }}</p>
+                        <p class="text-[10px] text-slate-400 font-black uppercase mt-1">{{ lap.kategori_isu or 'Lainnya' }}</p>
+                        <p class="text-[10px] text-slate-400 font-black uppercase mt-1">{{ (lap.kecamatan or '-') }}{% if lap.kelurahan %} • {{ lap.kelurahan }}{% endif %}</p>
+                    </a>
+                    <div class="flex flex-col items-end gap-2">
+                        <span class="text-[9px] text-slate-400 font-bold uppercase whitespace-nowrap">{{ lap.waktu|time_ago }}</span>
+                        <div class="flex items-center gap-2">
+                            <a href="/laporan/{{ lap.id }}/edit" class="w-9 h-9 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center">
+                                <i class="fa fa-pen"></i>
+                            </a>
+                            <form method="POST" action="/laporan/{{ lap.id }}/delete">
+                                <button type="button" class="jsDeleteLaporan w-9 h-9 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center border border-red-100">
+                                    <i class="fa fa-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <p class="text-xs text-slate-400 italic">Belum ada laporan.</p>
+                {% endfor %}
+            </div>
+            <div class="flex justify-between items-center mt-4">
+                {% if page > 1 %}
+                <a class="px-4 py-2 rounded-xl bg-slate-100 text-slate-600 font-black text-xs" href="/history?tab=laporan&q={{ q }}&from={{ date_from }}&to={{ date_to }}&page={{ page-1 }}">Prev</a>
+                {% else %}<span></span>{% endif %}
+                {% if page < total_pages %}
+                <a class="px-4 py-2 rounded-xl bg-blue-600 text-white font-black text-xs" href="/history?tab=laporan&q={{ q }}&from={{ date_from }}&to={{ date_to }}&page={{ page+1 }}">Next</a>
+                {% else %}<span></span>{% endif %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

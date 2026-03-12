@@ -1,0 +1,64 @@
+{% extends "layout.html" %}
+{% block title %}Masuk SWARGA - Suara Warga Bekasi{% endblock %}
+{% block content %}
+<style>
+    .bg-pattern {
+        background-color: #2563eb;
+        background-image: radial-gradient(#3b82f6 1px, transparent 1px);
+        background-size: 20px 20px;
+    }
+</style>
+<div class="bg-pattern min-h-screen flex flex-col justify-end md:justify-center">
+
+    <div class="hidden md:block absolute top-12 left-12 text-white">
+        <div class="flex items-center space-x-3 mb-4">
+            <div class="bg-white p-2 rounded-xl text-blue-600">
+                <i class="fa fa-dove text-2xl"></i>
+            </div>
+            <span class="text-3xl font-black tracking-tighter">SWARGA</span>
+        </div>
+        <p class="text-blue-100 max-w-xs font-medium">Satu akun untuk pantau seluruh pelayanan publik di Kota Bekasi.</p>
+    </div>
+
+    <div class="bg-white rounded-t-[50px] md:rounded-[40px] p-10 shadow-2xl w-full md:max-w-md mx-auto relative z-10">
+        <div class="text-center mb-10">
+            <div class="md:hidden bg-blue-100 w-16 h-16 rounded-[24px] flex items-center justify-center text-blue-600 mx-auto mb-4">
+                <i class="fa fa-user-lock text-2xl"></i>
+            </div>
+            <h2 class="text-3xl font-black text-slate-800 tracking-tighter">Selamat Datang!</h2>
+            <p class="text-slate-400 text-sm font-bold mt-2">Masuk untuk mulai berbenah Bekasi</p>
+        </div>
+
+        <form action="/login" method="POST" class="space-y-6">
+            <div class="relative">
+                <i class="fa fa-envelope absolute left-5 top-5 text-slate-300"></i>
+                <input type="email" name="email" required placeholder="Email Warga" 
+                       class="w-full p-5 pl-14 rounded-3xl bg-slate-50 border-none focus:ring-2 focus:ring-blue-400 text-sm font-bold text-slate-700 placeholder:text-slate-300 transition-all">
+            </div>
+
+            <div class="relative">
+                <i class="fa fa-key absolute left-5 top-5 text-slate-300"></i>
+                <input type="password" name="password" required placeholder="Password" 
+                       class="w-full p-5 pl-14 rounded-3xl bg-slate-50 border-none focus:ring-2 focus:ring-blue-400 text-sm font-bold text-slate-700 placeholder:text-slate-300 transition-all">
+            </div>
+
+            <div class="text-right">
+                <a href="#" class="text-xs font-black text-blue-600 uppercase tracking-widest">Lupa Password?</a>
+            </div>
+
+            <button type="submit" class="w-full bg-blue-600 text-white p-5 rounded-3xl font-black shadow-xl shadow-blue-200 hover:bg-blue-700 active:scale-95 transition-all uppercase tracking-widest">
+                Masuk Sekarang
+            </button>
+        </form>
+
+        <div class="mt-12 text-center">
+            <p class="text-sm text-slate-400 font-bold">Belum punya akun?</p>
+            <a href="/register" class="text-blue-600 font-black uppercase text-xs tracking-[0.2em] mt-2 inline-block hover:underline">Daftar Warga Baru</a>
+        </div>
+    </div>
+
+    <div class="bg-white pb-8 pt-4 text-center md:hidden">
+        <p class="text-[10px] text-slate-300 font-black uppercase tracking-[0.3em]">SWARGA Bekasi v1.0</p>
+    </div>
+</div>
+{% endblock %}

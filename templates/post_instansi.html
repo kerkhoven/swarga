@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+{% block title %}Tambah Instansi Baru - SWARGA{% endblock %}
+{% block content %}
+<div class="bg-slate-50 pb-24">
+    <div class="bg-blue-600 p-6 text-white rounded-b-[40px] mb-6">
+        <h1 class="text-xl font-black">Tambah Instansi Baru</h1>
+        <p class="text-xs text-blue-100 font-bold">Isi data instansi jika tidak ditemukan</p>
+    </div>
+
+    <div class="px-6">
+        <form method="POST" class="bg-white p-6 rounded-[32px] shadow-xl border border-slate-100 space-y-4">
+            <div>
+                <label class="text-[10px] font-black text-slate-400 uppercase">Nama Instansi</label>
+                <input type="text" name="nama" class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-100 text-sm font-bold" placeholder="Contoh: Puskesmas Duren Jaya" required>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div>
+                    <label class="text-[10px] font-black text-slate-400 uppercase">Kategori Instansi</label>
+                    <select name="kategori" class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-100 text-sm font-bold" required>
+                        {% for k in kategori %}
+                        <option value="{{ k.nama }}" {% if selected_kat==k.slug %}selected{% endif %}>{{ k.nama }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label class="text-[10px] font-black text-slate-400 uppercase">Kecamatan</label>
+                    <input type="text" name="kecamatan" class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-100 text-sm font-bold" placeholder="Contoh: Bekasi Timur" required>
+                </div>
+                <div>
+                    <label class="text-[10px] font-black text-slate-400 uppercase">Kelurahan</label>
+                    <input type="text" name="kelurahan" class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-100 text-sm font-bold" placeholder="Contoh: Duren Jaya">
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <input type="text" name="lat" class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-100 text-sm font-bold" placeholder="Latitude (opsional)">
+                <input type="text" name="lng" class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-100 text-sm font-bold" placeholder="Longitude (opsional)">
+            </div>
+            <button type="submit" class="w-full bg-blue-600 text-white font-black py-4 rounded-2xl shadow-lg">SIMPAN INSTANSI</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

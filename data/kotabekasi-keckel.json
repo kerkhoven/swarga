@@ -1,0 +1,52 @@
+{
+  "kota_bekasi": [
+    {
+      "kecamatan": "Bantar Gebang",
+      "kelurahan": ["Bantar Gebang", "Ciketing Udik", "Cikiwul", "Sumur Batu"]
+    },
+    {
+      "kecamatan": "Bekasi Barat",
+      "kelurahan": ["Bintara", "Bintara Jaya", "Jakasampurna", "Kota Baru", "Kranji"]
+    },
+    {
+      "kecamatan": "Bekasi Selatan",
+      "kelurahan": ["Jakajaya", "Jakasetia", "Kayuringin Jaya", "Marga Jaya", "Pekayon Jaya"]
+    },
+    {
+      "kecamatan": "Bekasi Timur",
+      "kelurahan": ["Aren Jaya", "Bekasi Jaya", "Duren Jaya", "Margahayu"]
+    },
+    {
+      "kecamatan": "Bekasi Utara",
+      "kelurahan": ["Harapan Baru", "Harapan Jaya", "Kaliabang Tengah", "Marga Mulya", "Perwira", "Teluk Pucung"]
+    },
+    {
+      "kecamatan": "Jatiasih",
+      "kelurahan": ["Jatiasih", "Jatikramat", "Jatiluhur", "Jatimekar", "Jatirasa", "Jatisari"]
+    },
+    {
+      "kecamatan": "Jatisampurna",
+      "kelurahan": ["Jatikarya", "Jatiraden", "Jatirangga", "Jatiranggon", "Jatisampurna"]
+    },
+    {
+      "kecamatan": "Medan Satria",
+      "kelurahan": ["Harapan Mulya", "Kali Baru", "Medan Satria", "Pejuang"]
+    },
+    {
+      "kecamatan": "Mustika Jaya",
+      "kelurahan": ["Cimuning", "Mustika Jaya", "Mustikasari", "Pedurenan"]
+    },
+    {
+      "kecamatan": "Pondok Gede",
+      "kelurahan": ["Jaticempaka", "Jatimakmur", "Jatimulya", "Jatiwaringin", "Jatiwaringin Jaya"]
+    },
+    {
+      "kecamatan": "Pondok Melati",
+      "kelurahan": ["Jatimelati", "Jatimurni", "Jatirahayu", "Jatiwarna"]
+    },
+    {
+      "kecamatan": "Rawalumbu",
+      "kelurahan": ["Bojaung Rawalumbu", "Bojong Menteng", "Pengasinan", "Sepanjang Jaya"]
+    }
+  ]
+}

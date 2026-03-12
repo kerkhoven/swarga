@@ -1,0 +1,104 @@
+{% extends "layout.html" %}
+{% block title %}Dashboard SWARGA{% endblock %}
+{% block content %}
+<div class="bg-slate-50 pb-24">
+    <div class="bg-blue-600 p-8 rounded-b-[40px] shadow-xl text-white relative overflow-hidden">
+        <div class="relative z-10">
+            <div class="flex justify-between items-center mb-6">
+                <h1 class="text-2xl font-black italic">SWARGA</h1>
+                <a href="/login" class="bg-white text-blue-600 px-5 py-2 rounded-2xl font-bold text-xs shadow-lg">MASUK</a>
+            </div>
+            <p class="text-blue-100 text-sm font-medium leading-relaxed">Pantau Pelayanan Publik <br><span class="text-white font-black text-xl">Bekasi Berbenah!</span></p>
+            
+            <form action="/" method="GET" class="mt-8">
+                <div class="relative">
+                    <i class="fa fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"></i>
+                    <input type="text" name="q" placeholder="Cari Sekolah, Puskesmas..."
+                           value="{{ request.args.get('q','') }}"
+                           class="w-full p-4 pl-12 rounded-[24px] text-gray-800 bg-white shadow-lg border border-white/30 focus:outline-none">
+                </div>
+                <div class="mt-3 flex flex-wrap gap-2">
+                    <a href="/" class="px-3 py-1 rounded-full text-[10px] font-black {{ '' if selected_kat else 'bg-blue-600 text-white' }}">Semua</a>
+                    {% for k in kategori %}
+                    <a href="/?kat={{ k.slug }}" class="px-3 py-1 rounded-full text-[10px] font-black {{ 'bg-blue-600 text-white' if selected_kat==k.slug else 'bg-slate-100 text-slate-600' }}">{{ k.nama }}</a>
+                    {% endfor %}
+                </div>
+            </form>
+        </div>
+        <div class="absolute right-[-20px] bottom-[-20px] text-white opacity-10 text-9xl">
+            <i class="fa fa-city"></i>
+        </div>
+    </div>
+
+    <div class="px-6 mt-6">
+        <h2 class="font-black text-slate-800 mb-4 uppercase tracking-tighter">Sorotan Lokasi & Isu</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-6 rounded-[28px] bg-gradient-to-br from-violet-500 to-indigo-700 text-white shadow-xl">
+                <p class="text-[9px] font-black opacity-80 uppercase mb-2">Kecamatan paling dilaporkan</p>
+                <ul class="space-y-2">
+                    {% for k in top_kec %}
+                    <li>
+                        <a href="/?kec={{ k.name|urlencode }}" class="flex items-center justify-between rounded-xl px-2 py-2 bg-white/0 hover:bg-white/10 transition-colors">
+                            <span class="text-sm font-black">{{ k.name }}</span>
+                            <span class="text-[10px] bg-white/20 px-2 py-1 rounded-lg">{{ k.total }}</span>
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="p-6 rounded-[28px] bg-gradient-to-br from-emerald-500 to-teal-700 text-white shadow-xl">
+                <p class="text-[9px] font-black opacity-80 uppercase mb-2">Kelurahan paling dilaporkan</p>
+                <ul class="space-y-2">
+                    {% for k in top_kel %}
+                    <li>
+                        <a href="/?kel={{ k.name|urlencode }}" class="flex items-center justify-between rounded-xl px-2 py-2 bg-white/0 hover:bg-white/10 transition-colors">
+                            <span class="text-sm font-black">{{ k.name }}</span>
+                            <span class="text-[10px] bg-white/20 px-2 py-1 rounded-lg">{{ k.total }}</span>
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="p-6 rounded-[28px] bg-gradient-to-br from-rose-500 to-red-700 text-white shadow-xl">
+                <p class="text-[9px] font-black opacity-80 uppercase mb-2">Isu paling sering</p>
+                <div class="flex flex-wrap gap-2">
+                    {% for k in top_isu %}
+                    <a href="/?isu={{ k.name|urlencode }}" class="px-3 py-1 rounded-full bg-white/20 hover:bg-white/30 transition-colors text-[10px] font-black">{{ k.name }} • {{ k.total }}</a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="px-6 mt-6">
+        <a href="/login" class="bg-amber-400 p-5 rounded-[28px] shadow-lg flex items-center justify-between border-4 border-white active:scale-95 transition-transform">
+            <div class="max-w-[70%]">
+                <h3 class="font-black text-slate-900 text-sm uppercase">Suara Lu Berharga!</h3>
+                <p class="text-[10px] text-slate-800 font-bold opacity-80">Login buat kasih rating & dapet Badge Warga Teladan.</p>
+            </div>
+            <i class="fa fa-arrow-right-to-bracket text-2xl text-slate-900 opacity-30"></i>
+        </a>
+    </div>
+
+    <div class="px-6 mt-6">
+        <h2 class="font-black text-slate-800 mb-4 uppercase tracking-tighter">🗞 Laporan Terbaru</h2>
+        <div class="space-y-4">
+            {% for lap in latest_laporan %}
+                {% include "_laporan_card.html" %}
+            {% else %}
+            <p class="text-xs text-slate-400 italic">Belum ada laporan.</p>
+            {% endfor %}
+        </div>
+        <div class="text-right mt-3">
+            <a href="/explore" class="inline-block px-4 py-2 rounded-xl bg-blue-600 text-white text-[10px] font-black">Lihat semua laporan</a>
+            <div class="mt-2 inline-flex items-center gap-2">
+                {% if lap_paging.has_prev %}
+                <a href="/?lp={{ lap_paging.page - 1 }}{% if selected_kat %}&kat={{ selected_kat }}{% endif %}{% if selected_kec %}&kec={{ selected_kec|urlencode }}{% endif %}{% if selected_kel %}&kel={{ selected_kel|urlencode }}{% endif %}{% if selected_isu %}&isu={{ selected_isu|urlencode }}{% endif %}" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-[10px] font-black">Prev</a>
+                {% endif %}
+                {% if lap_paging.has_next %}
+                <a href="/?lp={{ lap_paging.page + 1 }}{% if selected_kat %}&kat={{ selected_kat }}{% endif %}{% if selected_kec %}&kec={{ selected_kec|urlencode }}{% endif %}{% if selected_kel %}&kel={{ selected_kel|urlencode }}{% endif %}{% if selected_isu %}&isu={{ selected_isu|urlencode }}{% endif %}" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-[10px] font-black">Next</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

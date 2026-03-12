@@ -1,0 +1,170 @@
+{% extends "layout.html" %}
+{% block title %}{{ i.nama }} - SWARGA{% endblock %}
+{% block content %}
+<div class="bg-slate-50 pb-10 text-gray-800">
+    
+    <div class="bg-blue-600 p-6 text-white flex items-center shadow-lg">
+        <a href="/" class="mr-4 text-xl"><i class="fa fa-arrow-left"></i></a>
+        <div>
+            <h1 class="text-sm font-bold opacity-80 uppercase tracking-widest">{{ i.kategori }}</h1>
+            <h2 class="text-lg font-black leading-tight">{{ i.nama }}</h2>
+        </div>
+    </div>
+
+    <div class="p-5">
+        <div class="bg-white p-6 rounded-3xl shadow-sm mb-6 border border-gray-100">
+            <h2 class="text-gray-400 text-[10px] font-bold uppercase mb-4 tracking-widest text-center">Rata-rata Rating Warga</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
+                <div class="bg-blue-50 p-3 rounded-2xl border border-blue-100">
+                    <p class="text-[9px] text-blue-500 font-bold uppercase">Pelayanan</p>
+                    <p class="text-xl font-black text-blue-700">{{ "%.1f"|format(r.p or 0) }}</p>
+                </div>
+                <div class="bg-emerald-50 p-3 rounded-2xl border border-emerald-100">
+                    <p class="text-[9px] text-emerald-500 font-bold uppercase">Fasilitas</p>
+                    <p class="text-xl font-black text-emerald-700">{{ "%.1f"|format(r.f or 0) }}</p>
+                </div>
+                <div class="bg-violet-50 p-3 rounded-2xl border border-violet-100">
+                    <p class="text-[9px] text-violet-500 font-bold uppercase">Informasi</p>
+                    <p class="text-xl font-black text-violet-700">{{ "%.1f"|format(r.info or 0) }}</p>
+                </div>
+                <div class="bg-amber-50 p-3 rounded-2xl border border-amber-100">
+                    <p class="text-[9px] text-amber-500 font-bold uppercase">Bersih</p>
+                    <p class="text-xl font-black text-amber-700">{{ "%.1f"|format(r.k or 0) }}</p>
+                </div>
+            </div>
+        </div>
+
+        <form action="/submit_review" method="POST" class="bg-white p-6 rounded-3xl shadow-xl border-t-4 border-blue-600">
+            <input type="hidden" name="instansi_id" value="{{ i.id }}">
+            <h3 class="font-black text-gray-800 mb-4 flex items-center">
+                <i class="fa fa-pen-nib mr-2 text-blue-600"></i> Kasih Nilai Bro!
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-3 mb-6">
+                <div class="bg-gray-50 p-3 rounded-2xl border border-gray-100">
+                    <span class="text-xs font-bold text-gray-600 uppercase">Pelayanan</span>
+                    <div id="rate-pelayanan" class="flex items-center gap-1 mt-2 text-amber-400 text-xl">
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                    </div>
+                    <input type="hidden" name="pelayanan" id="input-pelayanan" value="5">
+                    <div id="label-pelayanan" class="mt-2 text-[10px] font-bold text-amber-600"></div>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-2xl border border-gray-100">
+                    <span class="text-xs font-bold text-gray-600 uppercase">Fasilitas</span>
+                    <div id="rate-fasilitas" class="flex items-center gap-1 mt-2 text-amber-400 text-xl">
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                    </div>
+                    <input type="hidden" name="fasilitas" id="input-fasilitas" value="5">
+                    <div id="label-fasilitas" class="mt-2 text-[10px] font-bold text-amber-600"></div>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-2xl border border-gray-100">
+                    <span class="text-xs font-bold text-gray-600 uppercase">Informasi</span>
+                    <div id="rate-informasi" class="flex items-center gap-1 mt-2 text-amber-400 text-xl">
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                    </div>
+                    <input type="hidden" name="informasi" id="input-informasi" value="5">
+                    <div id="label-informasi" class="mt-2 text-[10px] font-bold text-amber-600"></div>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-2xl border border-gray-100">
+                    <span class="text-xs font-bold text-gray-600 uppercase">Kebersihan</span>
+                    <div id="rate-kebersihan" class="flex items-center gap-1 mt-2 text-amber-400 text-xl">
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                        <i class="fa fa-star opacity-30 cursor-pointer transition-transform hover:scale-110"></i>
+                    </div>
+                    <input type="hidden" name="kebersihan" id="input-kebersihan" value="5">
+                    <div id="label-kebersihan" class="mt-2 text-[10px] font-bold text-amber-600"></div>
+                </div>
+            </div>
+
+            <textarea name="komentar" placeholder="Apa keluhan atau pujian lu buat instansi ini?" 
+                      class="w-full p-4 bg-gray-50 border border-gray-200 rounded-2xl focus:outline-none focus:border-blue-500 mb-4 text-sm min-h-[100px]" required></textarea>
+
+            <button type="submit" class="w-full bg-blue-600 text-white font-black py-4 rounded-2xl shadow-lg shadow-blue-200 uppercase tracking-widest text-sm active:scale-95 transition-all">
+                Kirim Review Sekarang
+            </button>
+        </form>
+
+        <div class="mt-10">
+            <h3 class="font-black text-gray-800 mb-4 border-l-4 border-blue-600 pl-3">Suara Warga Terbaru</h3>
+            <div class="space-y-4">
+                {% for rev in reviews %}
+                <div class="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-blue-50 px-3 py-1 rounded-bl-xl">
+                        <span class="text-[9px] font-black text-blue-500 uppercase tracking-tighter">{{ rev.waktu }}</span>
+                    </div>
+                    <div class="flex space-x-1 mb-2">
+                        <i class="fa fa-star text-amber-400 text-[10px]"></i>
+                        <i class="fa fa-star text-amber-400 text-[10px]"></i>
+                        <i class="fa fa-star text-amber-400 text-[10px]"></i>
+                    </div>
+                    <p class="text-sm text-gray-700 leading-relaxed font-medium">"{{ rev.komentar }}"</p>
+                </div>
+                {% else %}
+                <p class="text-center text-gray-400 text-xs italic py-10">Belum ada review. Jadilah warga pertama yang bersuara!</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    function setupStars(id, inputId, labelId) {
+        const cont = document.getElementById(id);
+        const input = document.getElementById(inputId);
+        const label = document.getElementById(labelId);
+        if (!cont || !input || !label) return;
+        const stars = Array.from(cont.querySelectorAll('i'));
+        let current = parseInt(input.value || '0');
+        const labels = {1:'Buruk sekali',2:'Buruk',3:'Cukup',4:'Bagus',5:'Memuaskan'};
+        const colorClasses = ['text-red-500','text-orange-500','text-amber-500','text-green-500','text-emerald-600'];
+        const labelColorClasses = ['text-red-600','text-orange-600','text-amber-600','text-green-600','text-emerald-600'];
+        function applyColor(n) {
+            colorClasses.forEach(cls => cont.classList.remove(cls));
+            labelColorClasses.forEach(cls => label.classList.remove(cls));
+            if (n >= 1 && n <= 5) {
+                cont.classList.add(colorClasses[n-1]);
+                label.classList.add(labelColorClasses[n-1]);
+            }
+        }
+        function render(n) {
+            stars.forEach((s, i) => {
+                if (i < n) { s.classList.remove('opacity-30'); s.classList.add('opacity-100'); }
+                else { s.classList.add('opacity-30'); s.classList.remove('opacity-100'); }
+            });
+            label.textContent = labels[n] || '';
+            applyColor(n);
+        }
+        render(current);
+        stars.forEach((s, idx) => {
+            s.title = labels[idx+1];
+            s.addEventListener('mouseenter', () => render(idx+1));
+            s.addEventListener('mouseleave', () => render(current));
+            s.addEventListener('click', () => {
+                current = idx+1;
+                input.value = String(current);
+                render(current);
+                s.classList.add('scale-125');
+                setTimeout(()=>s.classList.remove('scale-125'), 150);
+            });
+        });
+    }
+    setupStars('rate-pelayanan','input-pelayanan','label-pelayanan');
+    setupStars('rate-fasilitas','input-fasilitas','label-fasilitas');
+    setupStars('rate-informasi','input-informasi','label-informasi');
+    setupStars('rate-kebersihan','input-kebersihan','label-kebersihan');
+</script>
+{% endblock %}

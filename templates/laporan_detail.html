@@ -1,0 +1,216 @@
+{% extends "layout.html" %}
+{% block title %}Laporan Warga - SWARGA{% endblock %}
+{% block content %}
+<div class="bg-slate-50 pb-24">
+    <div class="bg-white px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <a href="/history?tab=laporan" class="w-10 h-10 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center">
+                <i class="fa fa-arrow-left"></i>
+            </a>
+            <div>
+                <h1 class="text-sm font-black text-slate-800">Laporan Warga</h1>
+                <p class="text-[10px] text-slate-400 font-bold">Detail laporan</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            {% if session.get('user_id') and (session.get('user_id') == lap.user_id) %}
+            <a href="/laporan/{{ lap.id }}/edit" class="w-10 h-10 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center">
+                <i class="fa fa-pen"></i>
+            </a>
+            <form method="POST" action="/laporan/{{ lap.id }}/delete" id="deleteFormDetail">
+                <button type="button" id="btnDeleteDetail" class="w-10 h-10 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center border border-red-100">
+                    <i class="fa fa-trash"></i>
+                </button>
+            </form>
+            {% endif %}
+            <a href="/explore" class="w-10 h-10 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center">
+                <i class="fa fa-magnifying-glass"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="px-0">
+        <div class="bg-white">
+            <div class="px-6 pt-5 pb-4">
+                <h2 class="text-xl font-black text-slate-900">Kategori <span class="text-slate-900">{{ lap.kategori_isu or 'Lainnya' }}</span></h2>
+                <div class="mt-2 flex items-center gap-2 text-xs font-bold text-slate-500">
+                    <span>{{ lap.waktu|time_ago }}</span>
+                    <span>•</span>
+                    <span class="text-emerald-600">Status</span>
+                    <span class="text-emerald-600">-</span>
+                </div>
+                <div class="mt-2 text-[11px] font-bold text-slate-400">
+                    {{ (lap.kecamatan or '-') }}{% if lap.kelurahan %} • {{ lap.kelurahan }}{% endif %}
+                </div>
+            </div>
+
+            <div class="w-full bg-slate-100">
+                <button type="button" class="jsPhotoPreview w-full" data-src="/static/uploads/{{ lap.foto_path }}">
+                    <img src="/static/uploads/{{ lap.foto_path }}" class="w-full max-h-[520px] object-cover">
+                </button>
+            </div>
+
+            <div class="px-6 py-4">
+                <p class="text-base text-slate-800 leading-relaxed">{{ lap.deskripsi or '' }}</p>
+            </div>
+
+            <div class="px-6 pb-4 text-sm text-slate-500 font-bold flex items-center gap-3">
+                <span>{{ likes_count }} Dukung</span>
+                <span>•</span>
+                <span>{{ comments_count }} Komentar</span>
+            </div>
+
+            <div class="border-t border-slate-100">
+                <div class="grid grid-cols-3 divide-x divide-slate-100">
+                    {% if session.get('user_id') %}
+                    <button type="button" id="btnDukung" class="py-4 flex items-center justify-center gap-3 text-slate-700 font-bold">
+                        <i id="iconDukung" class="fa fa-thumbs-up {{ 'text-blue-600' if is_liked else 'text-slate-500' }}"></i>
+                        <span>Dukung</span>
+                    </button>
+                    {% else %}
+                    <a href="/login" class="py-4 flex items-center justify-center gap-3 text-slate-700 font-bold">
+                        <i class="fa fa-thumbs-up text-slate-500"></i>
+                        <span>Dukung</span>
+                    </a>
+                    {% endif %}
+                    <button type="button" id="btnKomentar" class="py-4 flex items-center justify-center gap-3 text-slate-700 font-bold">
+                        <i class="fa fa-comment text-slate-500"></i>
+                        <span>Komentar</span>
+                    </button>
+                    <button type="button" id="btnLaporkan" class="py-4 flex items-center justify-center gap-3 text-slate-700 font-bold">
+                        <i class="fa fa-flag text-slate-500"></i>
+                        <span>Laporkan</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="commentsSection" class="px-6 mt-4">
+        <div class="bg-white rounded-3xl border border-slate-100 p-5">
+            <div class="flex items-center justify-between">
+                <div class="text-sm font-black text-slate-800">Komentar</div>
+                <div class="text-[10px] font-black text-slate-400">Total: {{ comments_count }}</div>
+            </div>
+            <div class="mt-4 space-y-3">
+                {% for c in comments %}
+                <div class="rounded-2xl bg-slate-50 border border-slate-100 p-4">
+                    <div class="flex items-center justify-between gap-4">
+                        <div class="text-[11px] font-black text-slate-700 truncate">{{ c.user_nama }}</div>
+                        <div class="text-[10px] font-bold text-slate-400 whitespace-nowrap">{{ c.waktu|time_ago }}</div>
+                    </div>
+                    <div class="mt-2 text-sm font-bold text-slate-700 break-words">{{ c.komentar }}</div>
+                </div>
+                {% else %}
+                <div class="text-xs text-slate-400 italic">Belum ada komentar.</div>
+                {% endfor %}
+            </div>
+
+            {% if session.get('user_id') %}
+            <div class="mt-5">
+                <div class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Tulis Komentar</div>
+                <textarea id="commentInput" class="mt-2 w-full p-4 rounded-2xl bg-slate-50 border border-slate-100 text-sm font-bold focus:outline-none focus:ring-2 ring-blue-100" rows="3" maxlength="500" placeholder="Tulis komentar..."></textarea>
+                <label class="mt-3 flex items-center gap-3">
+                    <input id="chkAnon" type="checkbox" class="w-5 h-5 rounded border-slate-300">
+                    <span class="text-sm font-bold text-slate-700">Kirim sebagai Anonymous</span>
+                </label>
+                <button type="button" id="btnSendComment" class="mt-3 w-full bg-blue-600 text-white font-black py-4 rounded-2xl shadow-lg uppercase tracking-widest text-sm">Kirim Komentar</button>
+            </div>
+            {% else %}
+            <a href="/login" class="mt-5 block w-full bg-slate-900 text-white font-black py-4 rounded-2xl shadow-lg uppercase tracking-widest text-sm text-center">Login untuk komentar</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% if session.get('user_id') %}
+<script>
+    (function () {
+        var btn = document.getElementById('btnDukung');
+        if (!btn) return;
+        btn.addEventListener('click', async function () {
+            btn.disabled = true;
+            try {
+                var r = await fetch('/laporan/{{ lap.id }}/like', { method: 'POST' });
+                if (r.status === 403) { window.location.href = '/login'; return; }
+                var j = await r.json();
+                if (typeof j.likes === 'number') {
+                    var stat = document.querySelector('.px-6.pb-4');
+                    if (stat) stat.innerHTML = '<span>' + j.likes + ' Dukung</span><span>•</span><span>{{ comments_count }} Komentar</span>';
+                }
+                var icon = document.getElementById('iconDukung');
+                if (icon && typeof j.liked === 'boolean') {
+                    icon.classList.toggle('text-blue-600', j.liked);
+                    icon.classList.toggle('text-slate-500', !j.liked);
+                }
+            } catch (e) {
+            } finally {
+                btn.disabled = false;
+            }
+        });
+    })();
+</script>
+{% endif %}
+
+<script>
+    (function () {
+        var btnK = document.getElementById('btnKomentar');
+        if (btnK) {
+            btnK.addEventListener('click', function () {
+                var el = document.getElementById('commentsSection');
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                var input = document.getElementById('commentInput');
+                if (input) setTimeout(function () { try { input.focus(); } catch (e) {} }, 250);
+            });
+        }
+        var btnR = document.getElementById('btnLaporkan');
+        if (btnR) {
+            btnR.addEventListener('click', async function () {
+                if (window.swargaAlert) await window.swargaAlert('Fitur laporkan menyusul.', { title: 'Info' });
+            });
+        }
+        var send = document.getElementById('btnSendComment');
+        if (send) {
+            send.addEventListener('click', async function () {
+                var ta = document.getElementById('commentInput');
+                var text = ta ? (ta.value || '').trim() : '';
+                if (!text) { if (window.swargaAlert) await window.swargaAlert('Komentar tidak boleh kosong.', { title: 'Gagal' }); return; }
+                send.disabled = true;
+                send.innerHTML = "<i class='fa fa-spinner fa-spin'></i> Mengirim...";
+                try {
+                    var fd = new FormData();
+                    fd.append('komentar', text);
+                    var anon = document.getElementById('chkAnon');
+                    fd.append('anonymous', anon && anon.checked ? '1' : '0');
+                    var r = await fetch('/laporan/{{ lap.id }}/comment', { method: 'POST', body: fd });
+                    if (r.status === 403) { window.location.href = '/login'; return; }
+                    var j = await r.json();
+                    if (j && j.ok) {
+                        window.location.reload();
+                        return;
+                    }
+                    if (window.swargaAlert) await window.swargaAlert('Gagal mengirim komentar.', { title: 'Gagal' });
+                } catch (e) {
+                    if (window.swargaAlert) await window.swargaAlert('Gagal mengirim komentar.', { title: 'Gagal' });
+                } finally {
+                    send.disabled = false;
+                    send.textContent = 'Kirim Komentar';
+                }
+            });
+        }
+    })();
+</script>
+
+<script>
+    (function () {
+        var btn = document.getElementById('btnDeleteDetail');
+        var form = document.getElementById('deleteFormDetail');
+        if (!btn || !form) return;
+        btn.addEventListener('click', async function () {
+            if (!window.swargaConfirm) { form.submit(); return; }
+            var ok = await window.swargaConfirm('Hapus laporan ini? Tindakan ini tidak bisa dibatalkan.', { title: 'Konfirmasi', okText: 'Hapus', cancelText: 'Batal' });
+            if (ok) form.submit();
+        });
+    })();
+</script>
+{% endblock %}

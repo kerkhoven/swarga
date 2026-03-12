@@ -1,0 +1,149 @@
+{% extends "layout.html" %}
+{% block title %}Edit Laporan - SWARGA{% endblock %}
+{% block content %}
+<div class="bg-slate-50 pb-24">
+    <div class="bg-white px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <a href="/laporan/{{ lap.id }}" class="w-10 h-10 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center">
+                <i class="fa fa-arrow-left"></i>
+            </a>
+            <div>
+                <h1 class="text-sm font-black text-slate-800">Edit Laporan</h1>
+                <p class="text-[10px] text-slate-400 font-bold">Perbarui deskripsi/kategori/foto</p>
+            </div>
+        </div>
+        <div class="text-[10px] text-slate-400 font-black uppercase">{{ lap.waktu|fmt_dt }}</div>
+    </div>
+
+    <div class="px-6 py-6 space-y-5">
+        <form method="POST" action="/laporan/{{ lap.id }}/edit" enctype="multipart/form-data" class="space-y-5">
+            <div class="bg-white rounded-3xl border border-slate-100 overflow-hidden">
+                <button type="button" class="jsPhotoPreview w-full" data-src="/static/uploads/{{ lap.foto_path }}">
+                    <img src="/static/uploads/{{ lap.foto_path }}" class="w-full h-64 object-cover bg-slate-100">
+                </button>
+                <div class="p-4">
+                    <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Ganti Foto (Opsional)</label>
+                    <input type="file" name="foto" accept="image/*" class="mt-2 w-full text-sm font-bold">
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-100 p-5 space-y-4">
+                <div>
+                    <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Kategori Isu</label>
+                    <select id="kategoriIsuEdit" name="kategori_isu_select" class="mt-2 w-full p-4 rounded-2xl bg-slate-50 border border-slate-100 text-sm font-bold" required>
+                        <option value="">Pilih Kategori...</option>
+                        <optgroup label="Transportasi">
+                            <option {{ 'selected' if (lap.kategori_isu or '') == 'Jalan rusak' else '' }}>Jalan rusak</option>
+                            <option {{ 'selected' if (lap.kategori_isu or '') == 'Trotoar rusak' else '' }}>Trotoar rusak</option>
+                            <option {{ 'selected' if (lap.kategori_isu or '') == 'Marka jalan rusak' else '' }}>Marka jalan rusak</option>
+                            <option {{ 'selected' if (lap.kategori_isu or '') == 'Rambu hilang' else '' }}>Rambu hilang</option>
+                            <option {{ 'selected' if (lap.kategori_isu or '') == 'Lampu jalan mati' else '' }}>Lampu jalan mati</option>
+                        </optgroup>
+                        <optgroup label="Lingkungan">
+                            <option {{ 'selected' if (lap.kategori_isu or '') == 'Sampah menumpuk' else '' }}>Sampah menumpuk</option>
+                            <option {{ 'selected' if (lap.kategori_isu or '') == 'Drainase mampet' else '' }}>Drainase mampet</option>
+                            <option {{ 'selected' if (lap.kategori_isu or '') == 'Banjir lokal' else '' }}>Banjir lokal</option>
+                            <option {{ 'selected' if (lap.kategori_isu or '') == 'Taman rusak' else '' }}>Taman rusak</option>
+                            <option {{ 'selected' if (lap.kategori_isu or '') == 'Pohon tumbang' else '' }}>Pohon tumbang</option>
+                            <option {{ 'selected' if (lap.kategori_isu or '') == 'Pencemaran' else '' }}>Pencemaran</option>
+                        </optgroup>
+                        <optgroup label="Lainnya">
+                            <option value="__custom__">Lainnya (tulis sendiri)</option>
+                        </optgroup>
+                    </select>
+                    <input type="hidden" id="kategoriIsuFinal" name="kategori_isu" value="{{ lap.kategori_isu or '' }}">
+                    <div id="kategoriCustomWrapEdit" class="hidden mt-3">
+                        <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Kategori Lainnya</label>
+                        <input id="kategoriCustomEdit" type="text" class="w-full mt-1 p-4 rounded-2xl bg-slate-50 border border-slate-100 text-sm font-bold" maxlength="60" placeholder="Contoh: Premanisme" list="kategoriCustomListEdit" value="">
+                        <datalist id="kategoriCustomListEdit">
+                            <option value="Premanisme"></option>
+                            <option value="Pungli"></option>
+                            <option value="Oknum Aparat"></option>
+                        </datalist>
+                    </div>
+                </div>
+                <div>
+                    <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Deskripsi</label>
+                    <textarea name="deskripsi" class="mt-2 w-full p-4 rounded-2xl bg-slate-50 border border-slate-100 text-sm font-bold focus:outline-none focus:ring-2 ring-blue-100" rows="4" maxlength="100" required>{{ lap.deskripsi or '' }}</textarea>
+                    <div class="mt-2 text-[10px] text-slate-400 font-bold">{{ (lap.kecamatan or '-') }}{% if lap.kelurahan %} • {{ lap.kelurahan }}{% endif %}</div>
+                </div>
+            </div>
+
+            <button type="submit" class="w-full bg-blue-600 text-white font-black py-5 rounded-[24px] shadow-2xl shadow-blue-200 active:scale-95 transition-all text-sm uppercase tracking-widest">
+                Simpan Perubahan
+            </button>
+        </form>
+
+        <form method="POST" action="/laporan/{{ lap.id }}/delete" id="deleteForm">
+            <button type="button" id="btnDeleteLaporan" class="w-full bg-white border-2 border-red-600 text-red-600 font-black py-4 rounded-[24px] active:scale-95 transition-all text-sm uppercase tracking-widest">
+                Hapus Laporan
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    (function () {
+        var btn = document.getElementById('btnDeleteLaporan');
+        var form = document.getElementById('deleteForm');
+        if (!btn || !form) return;
+        btn.addEventListener('click', async function () {
+            if (!window.swargaConfirm) { form.submit(); return; }
+            var ok = await window.swargaConfirm('Hapus laporan ini? Tindakan ini tidak bisa dibatalkan.', { title: 'Konfirmasi', okText: 'Hapus', cancelText: 'Batal' });
+            if (ok) form.submit();
+        });
+    })();
+</script>
+
+<script>
+    (function () {
+        var sel = document.getElementById('kategoriIsuEdit');
+        var wrap = document.getElementById('kategoriCustomWrapEdit');
+        var input = document.getElementById('kategoriCustomEdit');
+        var out = document.getElementById('kategoriIsuFinal');
+        if (!sel || !wrap || !out) return;
+
+        var known = new Set([
+            'Jalan rusak','Trotoar rusak','Marka jalan rusak','Rambu hilang','Lampu jalan mati',
+            'Sampah menumpuk','Drainase mampet','Banjir lokal','Taman rusak','Pohon tumbang','Pencemaran'
+        ]);
+        var current = (out.value || '').trim();
+        if (current && !known.has(current)) {
+            sel.value = '__custom__';
+            wrap.classList.remove('hidden');
+            if (input) input.value = current;
+        }
+
+        function sync() {
+            var v = sel.value || '';
+            var isCustom = v === '__custom__';
+            wrap.classList.toggle('hidden', !isCustom);
+            if (isCustom) {
+                var t = input ? (input.value || '').trim() : '';
+                out.value = t;
+            } else {
+                out.value = v;
+            }
+        }
+
+        sel.addEventListener('change', function () {
+            sync();
+            if (sel.value === '__custom__' && input) {
+                setTimeout(function () { try { input.focus(); } catch (e) {} }, 50);
+            }
+        });
+        if (input) input.addEventListener('input', sync);
+        var mainForm = document.querySelector('form[action=\"/laporan/{{ lap.id }}/edit\"]');
+        if (mainForm) {
+            mainForm.addEventListener('submit', function (e) {
+                sync();
+                if (!out.value) {
+                    e.preventDefault();
+                    if (window.swargaAlert) window.swargaAlert('Kategori isu wajib diisi.', { title: 'Gagal' });
+                }
+            });
+        }
+        sync();
+    })();
+</script>
+{% endblock %}
